@@ -28,7 +28,7 @@ export default function Hero({ name, fullName, logo, cv, company, about, social 
         <p className="lead">{about}</p>
         <p className="actions">
           <Link className="btn outline" href="/portfolio">See my works <Icon name="open" /></Link>
-          <a className="btn outline" href={cv} download>Download CV <Icon name="download" /></a>
+          <a className="btn solid" href={cv} download>Download CV <Icon name="download" /></a>
         </p>
         <ul className="hero-social">
           {social.map(s => (

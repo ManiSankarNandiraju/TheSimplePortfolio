@@ -21,6 +21,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en">
       <body>
         <Backdrop />
+        <div className="pillars" aria-hidden="true"><i /><i /></div>
         <a className="skip" href="#main">Skip to content</a>
         <Header name={profile.fullName} />
         <main id="main">{children}</main>
