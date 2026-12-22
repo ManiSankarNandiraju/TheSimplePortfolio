@@ -16,7 +16,7 @@ export default async function ServicesPage() {
         <SkillBars levels={levels} />
         <ul className="skills">
           {skills.map(s => (
-            <li key={s.group} className="card">
+            <li key={s.group}>
               <h3>{s.group}</h3>
               <ul>{s.items.map(i => <li key={i}>{i}</li>)}</ul>
             </li>

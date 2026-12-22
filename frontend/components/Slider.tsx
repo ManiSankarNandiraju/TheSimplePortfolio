@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 
-export default function Slider({ title, images, posters }: { title: string; images: string[]; posters?: boolean }) {
+export default function Slider({ title, images }: { title: string; images: string[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -12,7 +12,7 @@ export default function Slider({ title, images, posters }: { title: string; imag
   };
 
   return (
-    <div className={posters ? 'slider posters' : 'slider'}>
+    <div className="slider">
       <div className="track" tabIndex={0} ref={track}
         onScroll={e => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
         {images.map((name, i) => (

@@ -26,7 +26,7 @@ export default function WorkGrid({ works, categories }: { works: Work[]; categor
           const category = categories.find(c => c.id === work.cat);
           if (!work.img) {
             return (
-              <li key={work.title} className="card work note">
+              <li key={work.title} className="work note">
                 <p>{work.text}</p>
                 <h3>{work.title}</h3>
                 <span>{category?.label}</span>
@@ -34,7 +34,7 @@ export default function WorkGrid({ works, categories }: { works: Work[]; categor
             );
           }
           return (
-            <li key={work.title} className="card work">
+            <li key={work.title} className="work">
               <button className="thumb" type="button" aria-label={`View ${work.title}`}
                 onClick={() => { setZoom(pictures.indexOf(work)); dialog.current?.showModal(); }}>
                 <img src={`/img/work/${work.img}.webp`} alt={work.title} loading="lazy" />

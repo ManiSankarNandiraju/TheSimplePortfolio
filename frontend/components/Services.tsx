@@ -2,7 +2,7 @@ export default function Services({ services }: { services: { title: string; text
   return (
     <ul className="services">
       {services.map((s, i) => (
-        <li key={s.title} className="card">
+        <li key={s.title}>
           <b className="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</b>
           <h3>{s.title}</h3>
           <p>{s.text}</p>

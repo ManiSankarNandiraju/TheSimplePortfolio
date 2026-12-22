@@ -34,7 +34,13 @@ function Media({ block }: { block: Block }) {
     const [name, count] = block.slides;
     return <Slider title={block.title} images={Array.from({ length: Number(count) }, (_, i) => `slides/${name}-${i + 1}`)} />;
   }
-  if (block.gallery) return <Slider title={block.title} images={block.gallery} posters />;
+  if (block.gallery) {
+    return (
+      <div className="gallery">
+        {block.gallery.map((name, i) => <img key={name} src={`/img/${name}.webp`} alt={`${block.title} ${i + 1}`} loading="lazy" />)}
+      </div>
+    );
+  }
   return <div className="no-media" />;
 }
 
@@ -44,7 +50,7 @@ export default async function Detail({ params }: Props) {
     <>
       <div className="page-head wrap"><h1>{detail.title}</h1></div>
       {detail.blocks.map(block => (
-        <section key={block.title} className="wrap detail">
+        <section key={block.title} className={block.gallery ? 'wrap detail wide' : 'wrap detail'}>
           <Media block={block} />
           <div>
             <h2>{block.title}</h2>
