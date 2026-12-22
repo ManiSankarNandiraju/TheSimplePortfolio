@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'content.json'), 'utf8'));
-const { profile, social, services, skills, categories, works, details } = data;
+const { profile, social, services, skills, education, categories, works, details } = data;
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const paragraphs = list => list.map(t => `<p>${esc(t)}</p>`).join('\n');
@@ -84,6 +84,7 @@ ${cards}
 }
 
 function media(block) {
+  if (!block.image && !block.embed && !block.slides && !block.gallery) return '<div></div>';
   if (block.image) return `<img class="logo-art" src="assets/img/work/${block.image}.webp" alt="">`;
   if (block.embed) {
     return `<div class="embed${block.tall ? ' tall' : ''}"><iframe src="${esc(block.embed)}" title="${esc(block.title)}" loading="lazy" allowfullscreen></iframe></div>`;
@@ -105,7 +106,7 @@ ${d.blocks.map(b => `<section class="wrap detail">
   ${media(b)}
   <div>
     <h2>${esc(b.title)}</h2>
-    ${paragraphs(b.text)}${b.facts ? `\n    <dl>${b.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}${b.link ? `\n    <p><a class="btn ghost" href="${esc(b.link[1])}" ${external}>${esc(b.link[0])}</a></p>` : ''}
+    ${paragraphs(b.text)}${b.points ? `\n    <ul class="points">${b.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${b.facts ? `\n    <dl>${b.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}${b.link ? `\n    <p><a class="btn ghost" href="${esc(b.link[1])}" ${external}>${esc(b.link[0])}</a></p>` : ''}
   </div>
 </section>`).join('\n')}
 <p class="wrap back"><a href="portfolio.html">&#8592; All work</a></p>`;
@@ -146,8 +147,13 @@ page('services.html', 'Services', `${heading('Services')}
 <section class="wrap">
   <h2>My skills</h2>
   <ul class="skills">
-${skills.map(([name, pct]) => `    <li><span>${esc(name)}</span><meter min="0" max="100" value="${pct}">${pct}%</meter></li>`).join('\n')}
+${skills.map(([group, items]) => `    <li class="card"><h3>${esc(group)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></li>`).join('\n')}
   </ul>
+</section>
+<section class="wrap">
+  <h2>Education</h2>
+  <h3>${esc(education.title)}</h3>
+  <p>${esc(education.text)}</p>
 </section>`);
 
 page('portfolio.html', 'Portfolio', `${heading('My works')}

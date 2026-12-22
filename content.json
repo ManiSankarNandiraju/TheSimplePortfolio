@@ -2,7 +2,7 @@
   "profile": {
     "name": "Mani Sankar",
     "fullName": "Mani Sankar Nandiraju",
-    "role": "Full Stack Engineer",
+    "role": "Full Stack Developer",
     "location": "Guntur, India",
     "phone": "+91 6301815242",
     "email": "manisankarnandiraju@gmail.com",
@@ -10,71 +10,342 @@
     "formAction": "https://formsubmit.co/61a37e639e2e97a4cb0b2b111325e2ce",
     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15317.27477294725!2d80.4365402!3d16.3066525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4a755cb1787785%3A0x9f7999dd90f1e694!2sGuntur%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1696870864212!5m2!1sen!2sin",
     "about": [
-      "I'm a multi-talented creative with a passion for film making, poetry, editing, and design.",
-      "By day, I'm a full-stack developer and analyst, specializing in UI/UX design. I'm also a tech enthusiast with a love for electronics with specialization in IOT.",
+      "I'm a full stack developer with 3.5+ years of experience building web, mobile and AI-powered applications on AWS, currently at Kyren Consultancy Services.",
+      "Outside work I have a passion for film making, poetry, editing and design, and a love for electronics with a specialization in IOT.",
       "My diverse skill set allows me to blend the worlds of art and technology to create unique and innovative projects that inspire and engage audiences."
     ]
   },
   "social": [
-    { "name": "GitHub", "url": "https://github.com/ManiSankarNandiraju" },
-    { "name": "LinkedIn", "url": "https://in.linkedin.com/in/mani-sankar-nandiraju-a05a4b235" },
-    { "name": "Instagram", "url": "https://instagram.com/mani.sankar.nandiraju" },
-    { "name": "YouTube", "url": "https://www.youtube.com/channel/UCPYV9jufsDOVBuS-qfE8yrw" },
-    { "name": "Behance", "url": "https://www.behance.net/arian3" }
+    {
+      "name": "GitHub",
+      "url": "https://github.com/ManiSankarNandiraju"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://in.linkedin.com/in/mani-sankar-nandiraju-a05a4b235"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://instagram.com/mani.sankar.nandiraju"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/channel/UCPYV9jufsDOVBuS-qfE8yrw"
+    },
+    {
+      "name": "Behance",
+      "url": "https://www.behance.net/arian3"
+    }
   ],
   "services": [
-    { "title": "Full Stack", "text": "I'm a dedicated and adaptable professional with expertise in software development, passionate about solving complex problems and creating innovative solutions." },
-    { "title": "UI/UX Design", "text": "I'm a UI/UX designer, passionate about creating user-friendly digital experiences, blending aesthetics with functionality for better user interactions." },
-    { "title": "Graphic Design", "text": "I'm a creative and detail-oriented graphic designer and passionate about crafting compelling and memorable designs." },
-    { "title": "Video Editing", "text": "I'm a skilled video editor, dedicated to crafting compelling visual stories. Passionate about bringing ideas to life through video artistry." }
+    {
+      "title": "Full Stack",
+      "text": "I build web, mobile and AI-powered applications with Java and Spring Boot, React, Vue, Flutter and FastAPI, and run them on AWS."
+    },
+    {
+      "title": "UI/UX Design",
+      "text": "I'm a UI/UX designer, passionate about creating user-friendly digital experiences, blending aesthetics with functionality for better user interactions."
+    },
+    {
+      "title": "Graphic Design",
+      "text": "I'm a creative and detail-oriented graphic designer and passionate about crafting compelling and memorable designs."
+    },
+    {
+      "title": "Video Editing",
+      "text": "I'm a skilled video editor, dedicated to crafting compelling visual stories. Passionate about bringing ideas to life through video artistry."
+    }
   ],
   "skills": [
-    ["Java", 85], ["JavaScript", 50], ["HTML", 60], ["CSS", 95], ["Spring Boot", 85], ["Graphic Design", 90],
-    ["Python", 35], ["PHP", 30], ["Video Editing", 80], ["Arduino", 90], ["C", 90]
+    [
+      "Languages",
+      [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Dart",
+        "C"
+      ]
+    ],
+    [
+      "Frontend and mobile",
+      [
+        "React",
+        "Vue",
+        "Flutter",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS"
+      ]
+    ],
+    [
+      "Backend",
+      [
+        "Spring Boot",
+        "Spring Security",
+        "FastAPI",
+        "Node.js",
+        "REST APIs",
+        "Microservices",
+        "JWT",
+        "OAuth2"
+      ]
+    ],
+    [
+      "Databases",
+      [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Qdrant"
+      ]
+    ],
+    [
+      "AI",
+      [
+        "OpenAI API",
+        "RAG",
+        "Embeddings",
+        "AWS Rekognition"
+      ]
+    ],
+    [
+      "Cloud and DevOps",
+      [
+        "AWS",
+        "Docker",
+        "GitHub Actions",
+        "Concourse CI",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "OpenTelemetry"
+      ]
+    ],
+    [
+      "Testing and design",
+      [
+        "JUnit",
+        "pytest",
+        "Postman",
+        "Figma",
+        "Graphic Design",
+        "Video Editing",
+        "Arduino"
+      ]
+    ]
   ],
   "categories": [
-    ["fullstack", "Full Stack", "fullstack-details.html"],
-    ["graphicdesign", "Graphic Design", "graphicdesign-details.html"],
-    ["uiux", "UI/UX", "uiux-details.html"],
-    ["art", "Art", "art-details.html"],
-    ["iotprojects", "IOT Projects", "iotprojects-details.html"],
-    ["youtube", "YouTube", "youtube-details.html"],
-    ["writings", "Writing", "writings.html"],
-    ["upcoming", "Upcoming", null]
+    [
+      "fullstack",
+      "Full Stack",
+      "fullstack-details.html"
+    ],
+    [
+      "graphicdesign",
+      "Graphic Design",
+      "graphicdesign-details.html"
+    ],
+    [
+      "uiux",
+      "UI/UX",
+      "uiux-details.html"
+    ],
+    [
+      "art",
+      "Art",
+      "art-details.html"
+    ],
+    [
+      "iotprojects",
+      "IOT Projects",
+      "iotprojects-details.html"
+    ],
+    [
+      "youtube",
+      "YouTube",
+      "youtube-details.html"
+    ],
+    [
+      "writings",
+      "Writing",
+      "writings.html"
+    ],
+    [
+      "upcoming",
+      "Upcoming",
+      null
+    ]
   ],
   "works": [
-    { "title": "Working Experience", "cat": "fullstack", "img": "company_logo1" },
-    { "title": "Virat Kohli Poster", "cat": "graphicdesign", "img": "p1" },
-    { "title": "Mega Star Stamp", "cat": "graphicdesign", "img": "p2" },
-    { "title": "Music Player UI", "cat": "uiux", "img": "p3" },
-    { "title": "Angkor Wat Sketch", "cat": "art", "img": "p4" },
-    { "title": "Contessa Poster", "cat": "graphicdesign", "img": "p6" },
-    { "title": "Hampi Ruins Sketch", "cat": "art", "img": "p5" },
-    { "title": "College Fest Poster #1", "cat": "graphicdesign", "img": "p7" },
-    { "title": "College Fest Poster #2", "cat": "graphicdesign", "img": "p8" },
-    { "title": "College Fest Poster #3", "cat": "graphicdesign", "img": "p9" },
-    { "title": "College Fest Poster #4", "cat": "graphicdesign", "img": "p11" },
-    { "title": "College Fest Poster #5", "cat": "graphicdesign", "img": "p12" },
-    { "title": "Calendar 2020", "cat": "graphicdesign", "img": "p10" },
-    { "title": "Accident Detection", "cat": "iotprojects", "img": "ppt4" },
-    { "title": "Smart Garbage Monitoring System", "cat": "iotprojects", "img": "ppt3" },
-    { "title": "Arduino Based Robotic Arm", "cat": "iotprojects", "img": "ppt2" },
-    { "title": "Gesture Controlled Robotic Car", "cat": "iotprojects", "img": "ppt1" },
-    { "title": "Pāni Writes", "cat": "writings", "img": "pw" },
-    { "title": "My Channel", "cat": "youtube", "img": "yt" },
-    { "title": "Music Player App", "cat": "upcoming", "text": "I'm on a creative quest to develop a music player app that not only reflects my unique taste and design but also evolves into an online streaming platform like Spotify and SoundCloud." },
-    { "title": "Game Portfolio", "cat": "upcoming", "text": "I'm embarking on an exciting endeavor to craft a portfolio that's more than just a showcase: an immersive 16-bit isometric game. As I dive into the intricacies of game development, design, and coding, this project is pushing the boundaries of my skills. Stay tuned as I navigate the challenges and bring this unique blend of gaming and design to life." },
-    { "title": "Word Wars Game", "cat": "upcoming", "text": "I'm collaborating with my friends on a web game, focusing on the frontend and design to ensure a polished user experience." }
+    {
+      "title": "Working Experience",
+      "cat": "fullstack",
+      "img": "kyrencs"
+    },
+    {
+      "title": "Virat Kohli Poster",
+      "cat": "graphicdesign",
+      "img": "p1"
+    },
+    {
+      "title": "Mega Star Stamp",
+      "cat": "graphicdesign",
+      "img": "p2"
+    },
+    {
+      "title": "Music Player UI",
+      "cat": "uiux",
+      "img": "p3"
+    },
+    {
+      "title": "Angkor Wat Sketch",
+      "cat": "art",
+      "img": "p4"
+    },
+    {
+      "title": "Contessa Poster",
+      "cat": "graphicdesign",
+      "img": "p6"
+    },
+    {
+      "title": "Hampi Ruins Sketch",
+      "cat": "art",
+      "img": "p5"
+    },
+    {
+      "title": "College Fest Poster #1",
+      "cat": "graphicdesign",
+      "img": "p7"
+    },
+    {
+      "title": "College Fest Poster #2",
+      "cat": "graphicdesign",
+      "img": "p8"
+    },
+    {
+      "title": "College Fest Poster #3",
+      "cat": "graphicdesign",
+      "img": "p9"
+    },
+    {
+      "title": "College Fest Poster #4",
+      "cat": "graphicdesign",
+      "img": "p11"
+    },
+    {
+      "title": "College Fest Poster #5",
+      "cat": "graphicdesign",
+      "img": "p12"
+    },
+    {
+      "title": "Calendar 2020",
+      "cat": "graphicdesign",
+      "img": "p10"
+    },
+    {
+      "title": "Accident Detection",
+      "cat": "iotprojects",
+      "img": "ppt4"
+    },
+    {
+      "title": "Smart Garbage Monitoring System",
+      "cat": "iotprojects",
+      "img": "ppt3"
+    },
+    {
+      "title": "Arduino Based Robotic Arm",
+      "cat": "iotprojects",
+      "img": "ppt2"
+    },
+    {
+      "title": "Gesture Controlled Robotic Car",
+      "cat": "iotprojects",
+      "img": "ppt1"
+    },
+    {
+      "title": "Pāni Writes",
+      "cat": "writings",
+      "img": "pw"
+    },
+    {
+      "title": "My Channel",
+      "cat": "youtube",
+      "img": "yt"
+    },
+    {
+      "title": "Music Player App",
+      "cat": "upcoming",
+      "text": "I'm on a creative quest to develop a music player app that not only reflects my unique taste and design but also evolves into an online streaming platform like Spotify and SoundCloud."
+    },
+    {
+      "title": "Game Portfolio",
+      "cat": "upcoming",
+      "text": "I'm embarking on an exciting endeavor to craft a portfolio that's more than just a showcase: an immersive 16-bit isometric game. As I dive into the intricacies of game development, design, and coding, this project is pushing the boundaries of my skills. Stay tuned as I navigate the challenges and bring this unique blend of gaming and design to life."
+    },
+    {
+      "title": "Word Wars Game",
+      "cat": "upcoming",
+      "text": "I'm collaborating with my friends on a web game, focusing on the frontend and design to ensure a polished user experience."
+    }
   ],
   "details": {
     "fullstack": {
-      "title": "Full Stack Engineer",
+      "title": "Experience",
       "blocks": [
         {
-          "title": "Working Experience",
+          "title": "Full Stack Developer, Kyren Consultancy Services",
+          "image": "kyrencs",
+          "text": [
+            "First engineering hire at an early-stage startup in Mangalagiri."
+          ],
+          "points": [
+            "Took an event photo-sharing platform (Spring Boot, Vue) from prototype to production, with face-based photo retrieval and payments.",
+            "Built and released the Piknics Android app in Flutter on Google Play.",
+            "Built a multi-tenant AI assistant platform with FastAPI, OpenAI and retrieval-augmented generation.",
+            "Worked on talent acquisition, CRM and election application platforms.",
+            "Redesigned the company website in React, TypeScript and Tailwind CSS, and set up AWS infrastructure and CI/CD pipelines."
+          ],
+          "facts": [
+            [
+              "Period",
+              "July 2025 to present"
+            ]
+          ]
+        },
+        {
+          "title": "Freelance Full Stack Developer",
+          "text": [
+            "Independent projects and open-source development."
+          ],
+          "points": [
+            "Built a full stack expense-splitting application with group expenses and settlements.",
+            "Built a real-time voice chatbot with speech-to-text, text-to-speech and LLM conversation."
+          ],
+          "facts": [
+            [
+              "Period",
+              "June 2023 to June 2025"
+            ]
+          ]
+        },
+        {
+          "title": "Full Stack Engineering Analyst, Accenture",
           "image": "company_logo",
-          "text": ["I spent over a year at Accenture as a Full Stack Engineering Analyst, where I honed my skills in Java and Spring Boot during my training. Working with Comcast, one of the largest cable networks in the USA, was a fantastic opportunity that enhanced both my technical abilities and teamwork skills. It's been a rewarding journey, and I'm excited to continue building on this foundation in my career."],
-          "facts": [["Role", "Full Stack Engineering Analyst"], ["Level", "11"], ["Time period", "16 months"], ["Client", "Comcast"]]
+          "text": [
+            "Java and Spring Boot development and production support in Hyderabad."
+          ],
+          "points": [
+            "Resolved 300+ critical and medium dependency vulnerabilities.",
+            "Raised Sonar code coverage from 45% to 100% with JUnit tests.",
+            "Built CI/CD pipelines that deployed 20+ applications."
+          ],
+          "facts": [
+            [
+              "Period",
+              "February 2022 to June 2023"
+            ]
+          ]
         }
       ]
     },
@@ -84,8 +355,15 @@
         {
           "title": "Music Player UI",
           "embed": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2Fi7l51BhGtoo2V1b09XwfN7%2FMusic-Player%3Ftype%3Ddesign%26mode%3Ddesign%26t%3DkdnLwRcQd0YrB7Uj-1",
-          "text": ["I'm currently working on an exciting music player project that aims to combine the best features of Spotify and SoundCloud. I've designed the initial user interface to create a unique and enjoyable music listening experience. This project is a labor of love, and I'm eager to bring together the best elements of these two platforms into one cohesive music player."],
-          "facts": [["Tool", "Figma"]]
+          "text": [
+            "I'm currently working on an exciting music player project that aims to combine the best features of Spotify and SoundCloud. I've designed the initial user interface to create a unique and enjoyable music listening experience. This project is a labor of love, and I'm eager to bring together the best elements of these two platforms into one cohesive music player."
+          ],
+          "facts": [
+            [
+              "Tool",
+              "Figma"
+            ]
+          ]
         }
       ]
     },
@@ -94,14 +372,32 @@
       "blocks": [
         {
           "title": "General Posters",
-          "gallery": ["work/p1", "work/p2", "work/p6"],
-          "text": ["Passionate about graphic design, photo editing, and crafting conceptual posters that tell a story. I've poured my creativity into these projects, and there's more where that came from. Join me on my creative journey to see more of my work and connect with fellow art enthusiasts. Follow me for a visual storytelling adventure."],
-          "link": ["More posters: @nandiraju.psd", "https://www.instagram.com/nandiraju.psd"]
+          "gallery": [
+            "work/p1",
+            "work/p2",
+            "work/p6"
+          ],
+          "text": [
+            "Passionate about graphic design, photo editing, and crafting conceptual posters that tell a story. I've poured my creativity into these projects, and there's more where that came from. Join me on my creative journey to see more of my work and connect with fellow art enthusiasts. Follow me for a visual storytelling adventure."
+          ],
+          "link": [
+            "More posters: @nandiraju.psd",
+            "https://www.instagram.com/nandiraju.psd"
+          ]
         },
         {
           "title": "College Fest Posters",
-          "gallery": ["work/p12", "work/p10", "work/p9", "work/p11", "work/p7", "work/p8"],
-          "text": ["I had the privilege of serving as the coordinator for the design team at my college fest, where our theme was 'kritim upayog' or 'Recycling the waste.' This experience was not only a ton of fun but also a profound learning journey. It was my first foray into the world of design, where I discovered the magic of tools like Photoshop. We channeled our creativity into crafting compelling posters that revolved around recycling and sustainability."]
+          "gallery": [
+            "work/p12",
+            "work/p10",
+            "work/p9",
+            "work/p11",
+            "work/p7",
+            "work/p8"
+          ],
+          "text": [
+            "I had the privilege of serving as the coordinator for the design team at my college fest, where our theme was 'kritim upayog' or 'Recycling the waste.' This experience was not only a ton of fun but also a profound learning journey. It was my first foray into the world of design, where I discovered the magic of tools like Photoshop. We channeled our creativity into crafting compelling posters that revolved around recycling and sustainability."
+          ]
         }
       ]
     },
@@ -110,26 +406,85 @@
       "blocks": [
         {
           "title": "Sketches",
-          "gallery": ["work/p5", "work/p4"],
-          "text": ["Since childhood, I've had a deep passion for art and was known for my artistic talents. However, the pandemic disrupted my artistry, particularly in portrait drawing. But I haven't given up; I've decided to rekindle my skills and regain my status as an artist. I may have temporarily lost my grip on portraits, but my passion for cartoon and landscape sketching is stronger than ever. Join me on my journey to reclaim my artistic abilities and explore the world of creativity once more."]
+          "gallery": [
+            "work/p5",
+            "work/p4"
+          ],
+          "text": [
+            "Since childhood, I've had a deep passion for art and was known for my artistic talents. However, the pandemic disrupted my artistry, particularly in portrait drawing. But I haven't given up; I've decided to rekindle my skills and regain my status as an artist. I may have temporarily lost my grip on portraits, but my passion for cartoon and landscape sketching is stronger than ever. Join me on my journey to reclaim my artistic abilities and explore the world of creativity once more."
+          ]
         }
       ]
     },
     "iotprojects": {
       "title": "IOT Projects",
       "blocks": [
-        { "title": "Accident Detection", "slides": ["accident", 9], "text": ["The accelerometer is used to detect a defined inclination of the plane of the car when an accident occurs. LM35 sensors check the in and out temperature of the vehicle. The messaging system is composed of a GPS receiver, Arduino, and GSM modem. After the detection the GPS module obtains the location, and the GSM modem sends a message to the predefined mobile number."] },
-        { "title": "Gesture Controlled Robotic Car", "slides": ["car", 14], "text": ["In this project, the user gives specific commands to the robotic car, based on the gesture of the phone, through an Android app installed on the smartphone. On the receiving side, a Bluetooth transceiver module receives the commands and forwards them to the Arduino on the robotic car."] },
-        { "title": "Arduino Based Robotic Arm", "slides": ["arm", 18], "text": ["This 4 DOF robotic arm is a little demonstration of servo motors, which are typically used in RC models, controlled using Arduino and potentiometers."] },
-        { "title": "Smart Garbage Monitoring System", "slides": ["garbage", 7], "text": ["This project is based on Arduino and GSM modules. The dustbin opens automatically when it receives the signal and closes its hatch. It also has a level-sensing ultrasonic sensor that constantly measures the level of garbage, detects when the bin is about to fill up and sends an SMS."] }
+        {
+          "title": "Accident Detection",
+          "slides": [
+            "accident",
+            9
+          ],
+          "text": [
+            "The accelerometer is used to detect a defined inclination of the plane of the car when an accident occurs. LM35 sensors check the in and out temperature of the vehicle. The messaging system is composed of a GPS receiver, Arduino, and GSM modem. After the detection the GPS module obtains the location, and the GSM modem sends a message to the predefined mobile number."
+          ]
+        },
+        {
+          "title": "Gesture Controlled Robotic Car",
+          "slides": [
+            "car",
+            14
+          ],
+          "text": [
+            "In this project, the user gives specific commands to the robotic car, based on the gesture of the phone, through an Android app installed on the smartphone. On the receiving side, a Bluetooth transceiver module receives the commands and forwards them to the Arduino on the robotic car."
+          ]
+        },
+        {
+          "title": "Arduino Based Robotic Arm",
+          "slides": [
+            "arm",
+            18
+          ],
+          "text": [
+            "This 4 DOF robotic arm is a little demonstration of servo motors, which are typically used in RC models, controlled using Arduino and potentiometers."
+          ]
+        },
+        {
+          "title": "Smart Garbage Monitoring System",
+          "slides": [
+            "garbage",
+            7
+          ],
+          "text": [
+            "This project is based on Arduino and GSM modules. The dustbin opens automatically when it receives the signal and closes its hatch. It also has a level-sensing ultrasonic sensor that constantly measures the level of garbage, detects when the bin is about to fill up and sends an SMS."
+          ]
+        }
       ]
     },
     "youtube": {
       "title": "YouTube",
       "blocks": [
-        { "title": "Cover Songs", "embed": "https://www.youtube.com/embed/ZtskRaQ3dAU", "text": ["As someone who has an unshakable love for hip hop, I've found my sanctuary in singing and rapping. It's where I discover my confidence and a euphoric sense of self-expression. With a deep-rooted appreciation for films and the art of storytelling, I've embarked on a journey to create my own unique blend of art. I currently create cover songs of hip hop tracks using karaoke, and my future plans involve transforming these covers into full-fledged musical videos. I aim to enhance my storytelling abilities and share my passion for hip hop with the world, one verse at a time."] },
-        { "title": "Gaming", "embed": "https://www.youtube.com/embed/vFHLe2Skcj8", "text": ["Gaming has always been my stress-buster, and I cherish the daily moments spent with friends, conquering worlds in Fortnite, Minecraft, Genshin Impact, GTA 5, Need for Speed Most Wanted, and many more. We even dive into simple yet delightful web games. In my quest to share the joy of gaming, I've ventured into live streaming our daily adventures. Looking ahead, I'm planning to create highlights and funny edits of our gaming escapades. If you don't want to miss out on the fun, be sure to subscribe to my channel, and let's continue this incredible gaming journey together!"] },
-        { "title": "Short Films", "embed": "https://www.youtube.com/embed/w9HxJO2NBzk", "text": ["Ever since I watched '1 Nenokkadine' during my 10th grade, I've been captivated by the art of filmmaking. The intricate process behind the scenes, the storytelling magic, it all fascinated me. I ventured into creating my own short film called 'Alone' during my graduation, and while I acknowledge it as an amateur piece, it's my film, a piece of my creative soul. I even started another short film during the pandemic, though it didn't make the final cut due to some disappointments with the frames. However, I'm determined to release it now, embracing the imperfections as part of the journey. This journey has taught me not to let self-doubt hold me back, and I'm eager to continue creating videos, no matter the outcome. I have a trove of ideas and scripts waiting to be developed, and I'm excited to see where this path takes me."] }
+        {
+          "title": "Cover Songs",
+          "embed": "https://www.youtube.com/embed/ZtskRaQ3dAU",
+          "text": [
+            "As someone who has an unshakable love for hip hop, I've found my sanctuary in singing and rapping. It's where I discover my confidence and a euphoric sense of self-expression. With a deep-rooted appreciation for films and the art of storytelling, I've embarked on a journey to create my own unique blend of art. I currently create cover songs of hip hop tracks using karaoke, and my future plans involve transforming these covers into full-fledged musical videos. I aim to enhance my storytelling abilities and share my passion for hip hop with the world, one verse at a time."
+          ]
+        },
+        {
+          "title": "Gaming",
+          "embed": "https://www.youtube.com/embed/vFHLe2Skcj8",
+          "text": [
+            "Gaming has always been my stress-buster, and I cherish the daily moments spent with friends, conquering worlds in Fortnite, Minecraft, Genshin Impact, GTA 5, Need for Speed Most Wanted, and many more. We even dive into simple yet delightful web games. In my quest to share the joy of gaming, I've ventured into live streaming our daily adventures. Looking ahead, I'm planning to create highlights and funny edits of our gaming escapades. If you don't want to miss out on the fun, be sure to subscribe to my channel, and let's continue this incredible gaming journey together!"
+          ]
+        },
+        {
+          "title": "Short Films",
+          "embed": "https://www.youtube.com/embed/w9HxJO2NBzk",
+          "text": [
+            "Ever since I watched '1 Nenokkadine' during my 10th grade, I've been captivated by the art of filmmaking. The intricate process behind the scenes, the storytelling magic, it all fascinated me. I ventured into creating my own short film called 'Alone' during my graduation, and while I acknowledge it as an amateur piece, it's my film, a piece of my creative soul. I even started another short film during the pandemic, though it didn't make the final cut due to some disappointments with the frames. However, I'm determined to release it now, embracing the imperfections as part of the journey. This journey has taught me not to let self-doubt hold me back, and I'm eager to continue creating videos, no matter the outcome. I have a trove of ideas and scripts waiting to be developed, and I'm excited to see where this path takes me."
+          ]
+        }
       ]
     },
     "writings": {
@@ -139,9 +494,15 @@
           "title": "Pāni Writes",
           "embed": "https://www.instagram.com/p/B81a-BUnCTt/embed",
           "tall": true,
-          "text": ["I go by the pen name Paani, and I have a deep passion for writing poetry in both Telugu and English. Lately, I've been exploring storytelling as I aspire to become a filmmaker, and I also dabble in writing lines for hip-hop songs. It's a journey of constant learning and nurturing my creative side in different ways."]
+          "text": [
+            "I go by the pen name Paani, and I have a deep passion for writing poetry in both Telugu and English. Lately, I've been exploring storytelling as I aspire to become a filmmaker, and I also dabble in writing lines for hip-hop songs. It's a journey of constant learning and nurturing my creative side in different ways."
+          ]
         }
       ]
     }
+  },
+  "education": {
+    "title": "B.Tech, Electronics and Communication Engineering",
+    "text": "KL University, 2017 to 2021. Specialization in Internet of Things, CGPA 8.03."
   }
 }
