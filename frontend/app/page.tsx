@@ -11,7 +11,7 @@ export default async function Home() {
   const tech = skills.flatMap(s => s.items).filter(s => !['REST APIs', 'Microservices', 'Embeddings', 'RAG', 'Graphic Design', 'Video Editing', 'OAuth2'].includes(s));
   return (
     <>
-      <Hero name={profile.name} fullName={profile.fullName} company={details.fullstack.blocks[0].company!} logo="logo-kyren" about={profile.about[0]} social={social} />
+      <Hero name={profile.name} fullName={profile.fullName} company={details.fullstack.blocks[0].company!} logo="logo-kyren" cv={profile.cv} about={profile.about[0]} social={social} />
       <SkillCarousel skills={tech} />
       <section className="wrap">
         <ul className="stats">

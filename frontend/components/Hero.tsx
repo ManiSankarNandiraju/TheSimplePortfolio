@@ -7,12 +7,13 @@ type Props = {
   name: string;
   fullName: string;
   logo: string;
+  cv: string;
   company: string;
   about: string;
   social: { name: string; url: string }[];
 };
 
-export default function Hero({ name, fullName, logo, company, about, social }: Props) {
+export default function Hero({ name, fullName, logo, cv, company, about, social }: Props) {
   return (
     <section className="hero wrap">
       <div className="intro">
@@ -26,8 +27,8 @@ export default function Hero({ name, fullName, logo, company, about, social }: P
         </p>
         <p className="lead">{about}</p>
         <p className="actions">
-          <Link className="btn" href="/contact">Hire me</Link>
           <Link className="btn outline" href="/portfolio">See my works <Icon name="open" /></Link>
+          <a className="btn outline" href={cv} download>Download CV <Icon name="download" /></a>
         </p>
         <ul className="hero-social">
           {social.map(s => (

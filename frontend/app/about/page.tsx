@@ -27,6 +27,9 @@ export default async function About() {
           <p className="kicker">About me</p>
           <h1 className="statement">I blend art and technology.</h1>
           {profile.about.map(p => <p key={p} className="muted">{p}</p>)}
+          <p className="actions">
+            <Link className="btn" href="/contact">Hire me</Link>
+          </p>
           <ul className="facts">
             {facts.map(([icon, label, value]) => (
               <li key={label}><Icon name={icon} /><span>{label}</span><strong>{value}</strong></li>
