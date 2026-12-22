@@ -3,7 +3,7 @@ export default function Services({ services }: { services: { title: string; text
     <ul className="services">
       {services.map((s, i) => (
         <li key={s.title} className="card">
-          <img src={`/img/service-${i + 1}.png`} alt="" width={48} height={48} />
+          <b className="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</b>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
         </li>

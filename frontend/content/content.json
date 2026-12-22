@@ -53,6 +53,22 @@
     {
       "title": "Video Editing",
       "text": "I'm a skilled video editor, dedicated to crafting compelling visual stories. Passionate about bringing ideas to life through video artistry."
+    },
+    {
+      "title": "AI Applications",
+      "text": "Chatbots and assistants with the OpenAI API, retrieval-augmented generation, embeddings and face recognition."
+    },
+    {
+      "title": "Mobile Apps",
+      "text": "Android apps in Flutter, with background sync, Google Sign-In, biometric lock and Play Store releases."
+    },
+    {
+      "title": "Cloud and DevOps",
+      "text": "AWS infrastructure, Docker, CI/CD pipelines, monitoring and alerting for production services."
+    },
+    {
+      "title": "Payments and Integrations",
+      "text": "Razorpay subscriptions and multi-currency payments, the WhatsApp Business API and Google OAuth."
     }
   ],
   "skills": [
@@ -179,9 +195,24 @@
   ],
   "works": [
     {
-      "title": "Working Experience",
+      "title": "Kyren Consultancy Services",
       "cat": "fullstack",
       "img": "kyrencs"
+    },
+    {
+      "title": "Accenture",
+      "cat": "fullstack",
+      "img": "company_logo"
+    },
+    {
+      "title": "Expense Splitting App",
+      "cat": "fullstack",
+      "text": "A full stack app with secure login, group expense sharing and a settlement dashboard showing who owes whom."
+    },
+    {
+      "title": "Real-time Voice Chatbot",
+      "cat": "fullstack",
+      "text": "Speech-to-text, text-to-speech and LLM conversation, supporting several users at once."
     },
     {
       "title": "Virat Kohli Poster",
@@ -311,7 +342,9 @@
               "Period",
               "July 2025 to present"
             ]
-          ]
+          ],
+          "role": "Full Stack Developer",
+          "company": "Kyren Consultancy Services"
         },
         {
           "title": "Freelance Full Stack Developer",
@@ -327,7 +360,9 @@
               "Period",
               "June 2023 to June 2025"
             ]
-          ]
+          ],
+          "role": "Freelance Full Stack Developer",
+          "company": "Self-employed"
         },
         {
           "title": "Full Stack Engineering Analyst, Accenture",
@@ -345,7 +380,9 @@
               "Period",
               "February 2022 to June 2023"
             ]
-          ]
+          ],
+          "role": "Full Stack Engineering Analyst",
+          "company": "Accenture"
         }
       ]
     },
@@ -504,5 +541,73 @@
   "education": {
     "title": "B.Tech, Electronics and Communication Engineering",
     "text": "KL University, 2017 to 2021. Specialization in Internet of Things, CGPA 8.03."
-  }
+  },
+  "stats": [
+    [
+      "3.5+",
+      "Years of experience"
+    ],
+    [
+      "800+",
+      "Concurrent users load-tested"
+    ],
+    [
+      "840",
+      "Automated backend tests"
+    ],
+    [
+      "300+",
+      "Vulnerabilities resolved"
+    ],
+    [
+      "20+",
+      "Applications deployed"
+    ],
+    [
+      "178",
+      "Countries with my app on Google Play"
+    ]
+  ],
+  "levels": [
+    [
+      "Java and Spring Boot",
+      90
+    ],
+    [
+      "REST APIs and Microservices",
+      85
+    ],
+    [
+      "AWS and Cloud",
+      85
+    ],
+    [
+      "React and Vue",
+      80
+    ],
+    [
+      "Databases (SQL and NoSQL)",
+      80
+    ],
+    [
+      "Python and FastAPI",
+      75
+    ],
+    [
+      "Flutter",
+      75
+    ],
+    [
+      "AI and RAG",
+      75
+    ],
+    [
+      "Docker and CI/CD",
+      80
+    ],
+    [
+      "UI/UX and Graphic Design",
+      85
+    ]
+  ]
 }
