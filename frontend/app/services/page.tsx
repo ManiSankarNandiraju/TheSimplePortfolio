@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Services from '@/components/Services';
 import SkillBars from '@/components/SkillBars';
+import YearGraphs from '@/components/YearGraphs';
 import { getContent } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Services' };
 
 export default async function ServicesPage() {
-  const { services, skills, education, levels } = await getContent();
+  const { services, skills, education, levels, years } = await getContent();
   return (
     <>
       <div className="page-head wrap"><h1>Services</h1></div>
@@ -22,6 +23,10 @@ export default async function ServicesPage() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="wrap">
+        <h2>Skills by year</h2>
+        <YearGraphs years={years} levels={levels} />
       </section>
       <section className="wrap">
         <h2>Education</h2>

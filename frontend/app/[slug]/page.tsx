@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Experience from '@/components/Experience';
 import Slider from '@/components/Slider';
 import { type Block, getContent } from '@/lib/content';
 
@@ -45,7 +46,17 @@ function Media({ block }: { block: Block }) {
 }
 
 export default async function Detail({ params }: Props) {
-  const detail = await find((await params).slug);
+  const { slug } = await params;
+  const detail = await find(slug);
+  if (slug === 'fullstack-details') {
+    return (
+      <>
+        <div className="page-head wrap"><h1>{detail.title}</h1></div>
+        <section className="wrap"><Experience jobs={detail.blocks} full /></section>
+        <p className="wrap back"><Link href="/portfolio">&#8592; All work</Link></p>
+      </>
+    );
+  }
   return (
     <>
       <div className="page-head wrap"><h1>{detail.title}</h1></div>

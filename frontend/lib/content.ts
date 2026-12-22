@@ -14,6 +14,7 @@ export type Block = {
   slides?: (string | number)[];
   role?: string;
   company?: string;
+  logo?: string;
 };
 export type Category = { id: string; label: string; href: string | null };
 export type Content = Omit<typeof data, 'works' | 'details' | 'categories' | 'skills' | 'stats' | 'levels'> & {
@@ -22,7 +23,7 @@ export type Content = Omit<typeof data, 'works' | 'details' | 'categories' | 'sk
   categories: Category[];
   skills: { group: string; items: string[] }[];
   stats: { value: string; label: string }[];
-  levels: { name: string; percent: number }[];
+  levels: { name: string; percent: number; history: number[] }[];
 };
 
 // Read at build time only. When the backend exists, fetch from it here;
@@ -33,7 +34,7 @@ export async function getContent(): Promise<Content> {
     ...data,
     works: data.works,
     stats: data.stats.map(([value, label]) => ({ value, label })),
-    levels: data.levels.map(([name, percent]) => ({ name: name as string, percent: percent as number })),
+    levels: data.levels.map(([name, percent, history]) => ({ name: name as string, percent: percent as number, history: history as number[] })),
     details: data.details,
     categories: data.categories.map(([id, label, href]) => ({ id: id as string, label: label as string, href: pageFor(href) })),
     skills: data.skills.map(([group, items]) => ({ group: group as string, items: items as string[] })),

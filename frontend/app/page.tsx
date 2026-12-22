@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import SkillBars from '@/components/SkillBars';
+import Experience from '@/components/Experience';
+import YearGraphs from '@/components/YearGraphs';
 import WorkGrid from '@/components/WorkGrid';
 import { getContent } from '@/lib/content';
 
 export default async function Home() {
-  const { profile, works, categories, stats, levels, details } = await getContent();
+  const { profile, works, categories, stats, levels, years, details } = await getContent();
   return (
     <>
       <section className="hero wrap">
@@ -24,21 +25,16 @@ export default async function Home() {
           {stats.map(s => <li key={s.label}><strong>{s.value}</strong><span>{s.label}</span></li>)}
         </ul>
       </section>
-      <section className="wrap">
+      <section className="wrap split">
         <h2>Experience</h2>
-        <ol className="timeline">
-          {details.fullstack.blocks.map(job => (
-            <li key={job.company}>
-              <p>{job.facts?.[0]?.[1]}</p>
-              <div><h3>{job.company}</h3><p>{job.role}</p></div>
-            </li>
-          ))}
-        </ol>
-        <p className="more"><Link href="/fullstack-details">What I did in each role</Link></p>
+        <div>
+          <Experience jobs={details.fullstack.blocks} />
+          <p className="more"><Link href="/fullstack-details">What I did in each role</Link></p>
+        </div>
       </section>
-      <section className="wrap">
-        <h2>Skills</h2>
-        <SkillBars levels={levels} />
+      <section className="wrap split">
+        <h2>Skills by year</h2>
+        <div><YearGraphs years={years} levels={levels} /></div>
       </section>
       <section className="wrap" id="portfolio">
         <h2>My works</h2>
