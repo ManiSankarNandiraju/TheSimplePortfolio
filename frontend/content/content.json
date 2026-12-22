@@ -317,7 +317,7 @@
         {
           "title": "Full Stack Developer, Kyren Consultancy Services",
           "text": [
-            "First engineering hire at an early-stage startup in Mangalagiri."
+            "Early-stage startup in Mangalagiri."
           ],
           "points": [
             "Took an event photo-sharing platform (Spring Boot, Vue) from prototype to production, with face-based photo retrieval and payments.",
@@ -334,7 +334,26 @@
           ],
           "role": "Full Stack Developer",
           "company": "Kyren Consultancy Services",
-          "logo": "logo-kyren"
+          "icon": "rocket",
+          "tags": [
+            "Spring Boot",
+            "Vue",
+            "Flutter",
+            "FastAPI",
+            "OpenAI",
+            "React",
+            "AWS"
+          ],
+          "metrics": [
+            [
+              "1st",
+              "engineering hire"
+            ],
+            [
+              "1",
+              "app released on Google Play"
+            ]
+          ]
         },
         {
           "title": "Freelance Full Stack Developer",
@@ -352,7 +371,18 @@
             ]
           ],
           "role": "Freelance Full Stack Developer",
-          "company": "Self-employed"
+          "company": "Self-employed",
+          "icon": "laptop",
+          "tags": [
+            "Speech",
+            "LLM"
+          ],
+          "metrics": [
+            [
+              "2",
+              "full stack products built"
+            ]
+          ]
         },
         {
           "title": "Full Stack Engineering Analyst, Accenture",
@@ -372,7 +402,27 @@
           ],
           "role": "Full Stack Engineering Analyst",
           "company": "Accenture",
-          "logo": "logo-accenture"
+          "icon": "building",
+          "tags": [
+            "Java",
+            "Spring Boot",
+            "JUnit",
+            "CI/CD"
+          ],
+          "metrics": [
+            [
+              "300+",
+              "vulnerabilities resolved"
+            ],
+            [
+              "45→100%",
+              "code coverage"
+            ],
+            [
+              "20+",
+              "apps deployed"
+            ]
+          ]
         }
       ]
     },

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Icon from '@/components/Icon';
 import { getContent } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Contact' };
@@ -7,12 +8,12 @@ export default async function Contact() {
   const { profile } = await getContent();
   return (
     <>
-      <div className="page-head wrap"><h1>Contact</h1><p>{profile.location}</p></div>
+      <div className="page-head wrap"><h1>Contact</h1><p><Icon name="pin" /> {profile.location}</p></div>
       <section className="wrap contact">
         <address>
           <strong>{profile.fullName}</strong>
-          <a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a>
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={`tel:${profile.phone.replace(/\s/g, '')}`}><Icon name="phone" />{profile.phone}</a>
+          <a href={`mailto:${profile.email}`}><Icon name="mail" />{profile.email}</a>
         </address>
         <form action={profile.formAction} method="POST">
           <label>Name<input name="name" autoComplete="name" required /></label>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 import { useRef, useState } from 'react';
 import type { Category, Work } from '@/lib/content';
 
@@ -18,7 +19,7 @@ export default function WorkGrid({ works, categories }: { works: Work[]; categor
     <>
       <div className="filters" role="group" aria-label="Filter works">
         {[{ id: 'all', label: 'All' }, ...categories].map(c => (
-          <button key={c.id} type="button" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>{c.label}</button>
+          <button key={c.id} type="button" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>{c.id !== 'all' && <Icon name={c.id} />}{c.label}</button>
         ))}
       </div>
       <ul className="works">
@@ -27,6 +28,7 @@ export default function WorkGrid({ works, categories }: { works: Work[]; categor
           if (!work.img) {
             return (
               <li key={work.title} className="work note">
+                <Icon name={work.cat} className="big" />
                 <p>{work.text}</p>
                 <h3>{work.title}</h3>
                 <span>{category?.label}</span>

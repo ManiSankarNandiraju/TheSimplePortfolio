@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import CvQr from '@/components/CvQr';
 import { getContent } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'About' };
@@ -13,7 +14,7 @@ export default async function About() {
         <div>
           <h2>Let&apos;s introduce myself</h2>
           {profile.about.map(p => <p key={p}>{p}</p>)}
-          <p><a className="btn" href={profile.cv} target="_blank" rel="noopener">Download CV</a></p>
+          <CvQr file={profile.cv} />
         </div>
       </section>
     </>

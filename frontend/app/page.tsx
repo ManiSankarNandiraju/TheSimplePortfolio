@@ -1,11 +1,14 @@
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 import Experience from '@/components/Experience';
-import YearGraphs from '@/components/YearGraphs';
+import SkillCarousel from '@/components/SkillCarousel';
 import WorkGrid from '@/components/WorkGrid';
 import { getContent } from '@/lib/content';
 
 export default async function Home() {
-  const { profile, works, categories, stats, levels, years, details } = await getContent();
+  const { profile, works, categories, stats, skills, details } = await getContent();
+  // Design and soft skills have no logo, so the strip shows the technologies.
+  const tech = skills.flatMap(s => s.items).filter(s => !['REST APIs', 'Microservices', 'Embeddings', 'RAG', 'Graphic Design', 'Video Editing', 'OAuth2'].includes(s));
   return (
     <>
       <section className="hero wrap">
@@ -15,26 +18,21 @@ export default async function Home() {
           <p className="role">{profile.role}</p>
           <p className="actions">
             <Link className="btn" href="/contact">Hire me</Link>
-            <a className="btn ghost" href={profile.cv} target="_blank" rel="noopener">Get CV</a>
           </p>
         </div>
         <img src="/img/portrait.webp" alt={`Portrait of ${profile.fullName}`} width={917} height={933} />
       </section>
+      <SkillCarousel skills={tech} />
       <section className="wrap">
         <ul className="stats">
-          {stats.map(s => <li key={s.label}><strong>{s.value}</strong><span>{s.label}</span></li>)}
+          {stats.map(s => <li key={s.label}><Icon name={s.label} /><strong>{s.value}</strong><span>{s.label}</span></li>)}
         </ul>
       </section>
       <section className="wrap split">
         <h2>Experience</h2>
         <div>
           <Experience jobs={details.fullstack.blocks} />
-          <p className="more"><Link href="/fullstack-details">What I did in each role</Link></p>
         </div>
-      </section>
-      <section className="wrap split">
-        <h2>Skills by year</h2>
-        <div><YearGraphs years={years} levels={levels} /></div>
       </section>
       <section className="wrap" id="portfolio">
         <h2>My works</h2>

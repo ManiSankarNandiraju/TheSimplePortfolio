@@ -14,7 +14,9 @@ export type Block = {
   slides?: (string | number)[];
   role?: string;
   company?: string;
-  logo?: string;
+  icon?: string;
+  tags?: string[];
+  metrics?: string[][];
 };
 export type Category = { id: string; label: string; href: string | null };
 export type Content = Omit<typeof data, 'works' | 'details' | 'categories' | 'skills' | 'stats' | 'levels'> & {

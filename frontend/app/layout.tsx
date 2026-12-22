@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Icon from '@/components/Icon';
 import Header from '@/components/Header';
 import { getContent } from '@/lib/content';
 import './globals.css';
@@ -25,7 +26,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap">
             <ul className="social">
               {social.map(s => (
-                <li key={s.name}><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>
+                <li key={s.name}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
               ))}
             </ul>
             <p>&copy; {new Date().getFullYear()} {profile.fullName}</p>
