@@ -2,16 +2,18 @@
 
 Personal portfolio of Mani Sankar Nandiraju: https://manisankarnandiraju.com
 
-Static HTML, CSS and JavaScript, no dependencies.
+## Layout
 
-## Editing
+- `frontend/`: Next.js (TypeScript), exported as static files. Deployed on Vercel.
+- `backend/`: planned, Spring Boot with MongoDB and Cloudinary.
 
-1. Change the text or project list in `content.json`.
-2. Put images in `assets/img/` (WebP, lowercase names).
-3. Run `node build.js`, then commit `content.json` and the generated pages.
+## Frontend
 
-Do not edit the `.html` files by hand; the build overwrites them.
+    cd frontend
+    npm install
+    npm run dev     # http://localhost:3000
+    npm run build   # static site in out/
 
-## Next phase
+Text and projects are in `frontend/content/content.json`; images are in `frontend/public/img/`.
 
-A backend with an update service, so the profile can be edited without a commit.
+Vercel settings: Root Directory `frontend` (the framework is set in `frontend/vercel.json`).

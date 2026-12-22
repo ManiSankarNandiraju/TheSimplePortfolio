@@ -1,0 +1,37 @@
+import type { Metadata } from 'next';
+import Header from '@/components/Header';
+import { getContent } from '@/lib/content';
+import './globals.css';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile } = await getContent();
+  return {
+    metadataBase: new URL('https://manisankarnandiraju.com'),
+    title: { default: `${profile.fullName} | ${profile.role}`, template: `%s | ${profile.fullName}` },
+    description: `${profile.fullName}, ${profile.role}. Software, design, IOT projects, art and writing.`,
+    icons: { icon: '/img/favicon.png' },
+  };
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { profile, social } = await getContent();
+  return (
+    <html lang="en">
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <Header name={profile.fullName} />
+        <main id="main">{children}</main>
+        <footer className="site-footer">
+          <div className="wrap">
+            <ul className="social">
+              {social.map(s => (
+                <li key={s.name}><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>
+              ))}
+            </ul>
+            <p>&copy; {new Date().getFullYear()} {profile.fullName}</p>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

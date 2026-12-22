@@ -1,0 +1,15 @@
+import type { Metadata } from 'next';
+import WorkGrid from '@/components/WorkGrid';
+import { getContent } from '@/lib/content';
+
+export const metadata: Metadata = { title: 'Portfolio' };
+
+export default async function Portfolio() {
+  const { works, categories } = await getContent();
+  return (
+    <>
+      <div className="page-head wrap"><h1>My works</h1></div>
+      <section className="wrap"><WorkGrid works={works} categories={categories} /></section>
+    </>
+  );
+}

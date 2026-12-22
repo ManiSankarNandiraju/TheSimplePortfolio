@@ -80,7 +80,7 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
 .work { overflow: hidden; padding-bottom: 16px; }
 .work[hidden] { display: none; }
-.thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 14px; }
+.thumb { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 14px; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
 .thumb:hover img { transform: scale(1.05); }
 .work h3, .work span { margin-inline: 18px; }
@@ -96,7 +96,7 @@ nav a[aria-current] { background: var(--text); color: var(--bg); }
 .detail > * { min-width: 0; }
 .logo-art, .about-photo { justify-self: center; border-radius: var(--radius); }
 .logo-art { max-width: 340px; background: #fff; }
-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; }
+dl > div { display: flex; gap: 20px; margin-bottom: 6px; }
 dt { color: var(--muted); }
 dd { margin: 0; }
 .embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); }
@@ -131,19 +131,35 @@ form .btn { justify-self: start; }
 dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; color: #fff; text-align: center; overflow: visible; }
 dialog::backdrop { background: rgb(0 0 0 / .88); }
 dialog img { max-height: 82vh; max-width: 94vw; margin-inline: auto; }
-dialog div { display: flex; gap: 12px; justify-content: center; align-items: center; padding-top: 10px; }
+dialog p { margin: 10px 0 0; }
+dialog div { flex-wrap: wrap; display: flex; gap: 12px; justify-content: center; align-items: center; padding-top: 10px; }
 dialog button { font: inherit; cursor: pointer; background: #222; color: #fff; border: 1px solid #555; border-radius: 999px; padding: 6px 16px; }
 
 @media (max-width: 760px) {
-  .hero, .detail, .contact, form { grid-template-columns: 1fr; }
+  .wrap { width: min(1120px, 100% - 32px); }
+  section.wrap { padding-block: 28px; }
+  .page-head { padding-top: 32px; }
+  .hero, .detail, .contact, form { grid-template-columns: minmax(0, 1fr); }
+  .detail { gap: 20px; }
+  .no-media { display: none; }
+  .hero { gap: 24px; padding-top: 28px; }
   .hero > div { padding-bottom: 0; }
-  .hero > img { justify-self: center; }
-  .js .menu-toggle { display: block; font: inherit; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; }
-  nav { flex-wrap: wrap; width: 100%; padding-bottom: 10px; }
-  .js nav { display: none; }
-  .js nav.open { display: flex; flex-direction: column; }
+  .hero > img { justify-self: center; max-width: min(360px, 100%); }
+  .menu-toggle { display: block; font: inherit; min-height: 44px; padding: 6px 18px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 999px; }
+  nav { display: none; width: 100%; padding-bottom: 12px; }
+  nav.open { display: flex; flex-direction: column; }
+  nav a { padding: 11px 16px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 4px 16px 8px; }
+  .filters button { flex: none; min-height: 44px; }
+  .controls button { width: 46px; height: 46px; }
+  .social { gap: 4px 8px; }
+  .social a { display: inline-block; padding: 10px 8px; }
+  .map { height: 280px; }
 }
+address a { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .thumb img { transition: none; }
 }
+
+.thumb img[src*="kyrencs"] { object-fit: contain; background: #fff; }
