@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Hero from '@/components/Hero';
 import Icon from '@/components/Icon';
 import Experience from '@/components/Experience';
 import SkillCarousel from '@/components/SkillCarousel';
@@ -6,22 +6,12 @@ import WorkGrid from '@/components/WorkGrid';
 import { getContent } from '@/lib/content';
 
 export default async function Home() {
-  const { profile, works, categories, stats, skills, details } = await getContent();
+  const { profile, works, categories, stats, skills, details, social } = await getContent();
   // Design and soft skills have no logo, so the strip shows the technologies.
   const tech = skills.flatMap(s => s.items).filter(s => !['REST APIs', 'Microservices', 'Embeddings', 'RAG', 'Graphic Design', 'Video Editing', 'OAuth2'].includes(s));
   return (
     <>
-      <section className="hero wrap">
-        <div>
-          <p className="eyebrow">Hi, I&apos;m</p>
-          <h1>{profile.name}</h1>
-          <p className="role">{profile.role}</p>
-          <p className="actions">
-            <Link className="btn" href="/contact">Hire me</Link>
-          </p>
-        </div>
-        <img src="/img/portrait.webp" alt={`Portrait of ${profile.fullName}`} width={917} height={933} />
-      </section>
+      <Hero name={profile.name} fullName={profile.fullName} company={details.fullstack.blocks[0].company!} logo="logo-kyren" about={profile.about[0]} social={social} />
       <SkillCarousel skills={tech} />
       <section className="wrap">
         <ul className="stats">

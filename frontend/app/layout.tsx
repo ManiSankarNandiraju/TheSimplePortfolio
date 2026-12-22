@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
+import Backdrop from '@/components/Backdrop';
 import Header from '@/components/Header';
 import { getContent } from '@/lib/content';
 import './globals.css';
@@ -19,6 +20,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en">
       <body>
+        <Backdrop />
         <a className="skip" href="#main">Skip to content</a>
         <Header name={profile.fullName} />
         <main id="main">{children}</main>

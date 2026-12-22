@@ -15,9 +15,9 @@ export default async function ServicesPage() {
         <h2>My skills</h2>
         <ul className="skills">
           {skills.map(s => (
-            <li key={s.group}>
-              <h3><Icon name={s.group} />{s.group}</h3>
-              <ul className="chips">{s.items.map(i => <li key={i}><Icon name={i} />{i}</li>)}</ul>
+            <li key={s.group} className="panel">
+              <h3><Icon name={s.group} />{s.group}<small>{s.items.length}</small></h3>
+              <ul className="tiles">{s.items.map(i => <li key={i}><Icon name={i} />{i}</li>)}</ul>
             </li>
           ))}
         </ul>

@@ -10,11 +10,11 @@ export default async function Portfolio() {
   return (
     <>
       <div className="page-head wrap"><h1>My works</h1></div>
+      <section className="wrap"><WorkGrid works={works} categories={categories} /></section>
       <section className="wrap">
         <h2>How my skills grew</h2>
         <SkillGraph years={years} levels={levels} />
       </section>
-      <section className="wrap"><WorkGrid works={works} categories={categories} /></section>
     </>
   );
 }
