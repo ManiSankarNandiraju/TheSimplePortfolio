@@ -8,7 +8,7 @@ export default async function CvQr({ file }: { file: string }) {
   return (
     <a className="cv-qr" href={file} download>
       <span dangerouslySetInnerHTML={{ __html: svg }} aria-hidden="true" />
-      <small>Scan or tap<br />to download my CV</small>
+      <small>Scan or tap to download my CV</small>
     </a>
   );
 }

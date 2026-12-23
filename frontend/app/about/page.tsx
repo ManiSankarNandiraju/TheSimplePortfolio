@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import CoverLetter from '@/components/CoverLetter';
 import CvQr from '@/components/CvQr';
 import Icon from '@/components/Icon';
 import { getContent } from '@/lib/content';
@@ -37,14 +38,28 @@ export default async function About() {
         </div>
       </section>
       <section className="wrap duo">
+        <i className="filler" aria-hidden="true" />
+        {/* Professional gets the short resume, Personal the full one */}
+        <div className="center" data-only="professional">
+          <CvQr file={profile.cv} />
+        </div>
+        <div className="center" data-only="personal">
+          <CvQr file={profile.cvFull} />
+        </div>
+      </section>
+      <section className="wrap" data-only="professional">
+        <div className="panel">
+          <p className="kicker">Cover letter</p>
+          <p className="muted">Enter the position and your organisation to download my cover letter written for you.</p>
+          <CoverLetter />
+        </div>
+      </section>
+      <section className="wrap">
         <div className="panel">
           <p className="kicker">Education</p>
           <h3>{education.title}</h3>
           <p className="muted">{education.text}</p>
           <Link className="btn outline" href="/contact">Get in touch <Icon name="open" /></Link>
-        </div>
-        <div className="panel center" data-only="professional">
-          <CvQr file={profile.cv} />
         </div>
       </section>
     </>

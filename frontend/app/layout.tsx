@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
 import { socialOnly } from '@/lib/audience';
 import Backdrop from '@/components/Backdrop';
+import DesktopHint from '@/components/DesktopHint';
 import Header from '@/components/Header';
 import { getContent } from '@/lib/content';
 import './globals.css';
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL('https://manisankarnandiraju.com'),
     title: { default: `${profile.fullName} | ${profile.role}`, template: `%s | ${profile.fullName}` },
     description: `${profile.fullName}, ${profile.role}. Software, design, IOT projects, art and writing.`,
-    icons: { icon: '/img/favicon-flower.png', apple: '/img/apple-icon.png' },
+    icons: { icon: '/img/favicon.png' },
   };
 }
 
@@ -34,8 +35,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               ))}
             </ul>
             <p>&copy; {new Date().getFullYear()} {profile.fullName}</p>
+            <i className="kolam" aria-hidden="true" />
           </div>
         </footer>
+        <DesktopHint />
       </body>
     </html>
   );

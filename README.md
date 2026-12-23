@@ -25,14 +25,16 @@ Personal portfolio of Mani Sankar Nandiraju: https://manisankarnandiraju.com
 | Creative tools in the Personal carousel | `tools` in `content.json` |
 | Icons, by name | `frontend/components/Icon.tsx` |
 | Background grid and lights | `frontend/components/Backdrop.tsx` |
-| Resume (Download CV and QR code) | `frontend/public/Mani-Sankar-Nandiraju-Resume.pdf` |
+| Resume (Download CV, and the QR code in Professional) | `frontend/public/Mani-Sankar-Nandiraju-Resume.pdf` |
+| Full resume (QR code in Personal) | `frontend/public/Mani-Sankar-Nandiraju-Resume-Full.pdf` |
+| Cover letter template | `frontend/public/cover-letter-template.docx` (keep `[Job Title]`, `[Company Name]` and the date `DECEMBER 14, 2026`, which the form replaces) |
 
 Skill percentages are in `levels` in `content.json`, as `[name, current percent, [one value per year]]`. The years are in `years`. They are self-rated.
 
 ## Pages
 
-- Home: hero (photo in a round ornament), tool carousel, works; in Professional mode also current company, Download CV, stats and experience.
-- About: photo in an artwork frame, quick facts, education, "Hire me" and a QR code that downloads the resume.
+- Home: hero (photo in an ornate frame), tool carousel, works; in Professional mode also current company, Download CV, stats and experience.
+- About: photo in a scroll frame, quick facts, "Hire me", a drawing beside the resume QR code, a cover letter form (Professional) and education.
 - Services: services and grouped skill tiles.
 - Portfolio: filterable work cards with a full-screen viewer, then one line graph of skills by year.
 - Contact: call, email and visit buttons, a framed form, and a spider-tracker themed map of Guntur.
@@ -44,8 +46,9 @@ Skill percentages are in `levels` in `content.json`, as `[name, current percent,
 - No underlines. Buttons have square corners.
 - Icons are preferred to small images. Skills are shown as line graphs, not bars.
 - The name does not animate (the surname changes to Telugu in Personal mode), and other motion stays slow. Reduced-motion settings are respected.
-- Temple pillars frame both sides at 1100px and wider. Phones and tablets use a faint patterned background instead.
+- Temple pillars frame both sides at 1100px and wider. Phones and tablets have a plain background, and phones are told the site is best on a desktop.
 - Artwork (frames, dividers, heading badge) is stored as cut-outs so it stays subtle.
+- Dividers are flowers on every page except Contact, which has a key pattern. A kolam ends every page.
 - The company is written as KyrenCS.
 
 ## Modes
@@ -68,12 +71,15 @@ Skill percentages are in `levels` in `content.json`, as `[name, current percent,
 - Put the resume in the site instead of linking to Google Drive.
 - Fixed broken images caused by file name case.
 - Redesigned the site on 2026-12-22 (commits `f99f68d` to `b860836`), and published it.
-- 2026-12-23: modes and settings, bottom navigation, tracker map, artwork frames, new favicon, phone and tablet layout.
+- 2026-12-23: modes and settings, bottom navigation, tracker map, artwork frames, phone and tablet layout.
+- 2026-12-23: new frames and dividers, footer kolam, cover letter form, full resume in Personal mode.
 
 ## Still to check
 
 - The skill values and the headline numbers under each job should be confirmed.
 - The resume PDF still says "Kyren Consultancy Services".
+- The full resume's "Reason for gap" section says the current work is freelancing.
+- The cover letter shows the home address and phone number.
 - Send a test message through the contact form.
 - Try the phone layout on a real Galaxy A55 and a tablet; light mode has had little checking.
 - Confirm licences for the frame artwork and the Spider-Man style face on the map.
