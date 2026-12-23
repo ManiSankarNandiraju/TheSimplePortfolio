@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
-import LocalTime from '@/components/LocalTime';
+import SpiderMap from '@/components/SpiderMap';
 import { getContent } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Contact' };
@@ -45,17 +45,7 @@ export default async function Contact() {
         </form>
       </section>
       <section className="wrap">
-        <div className="radar">
-          <iframe src={profile.map} title={`Map of ${profile.location}`} loading="lazy" tabIndex={-1} referrerPolicy="no-referrer-when-downgrade" />
-          <div className="sweep" aria-hidden="true" />
-          <div className="beacon" aria-hidden="true"><i /><i /><i /></div>
-          <a className="hud" href={maps} target="_blank" rel="noopener">
-            <span>{profile.location}</span>
-            <small>16.3067° N, 80.4365° E</small>
-            <small>Local time <LocalTime zone="Asia/Kolkata" /></small>
-            <b>Open in Maps <Icon name="open" /></b>
-          </a>
-        </div>
+        <SpiderMap place={profile.location} href={maps} />
       </section>
     </>
   );

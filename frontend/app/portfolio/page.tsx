@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import SkillGraph from '@/components/SkillGraph';
+import SkillsByMode from '@/components/SkillsByMode';
 import WorkGrid from '@/components/WorkGrid';
 import { getContent } from '@/lib/content';
 
@@ -13,7 +13,7 @@ export default async function Portfolio() {
       <section className="wrap"><WorkGrid works={works} categories={categories} /></section>
       <section className="wrap">
         <h2>How my skills grew</h2>
-        <SkillGraph years={years} levels={levels} />
+        <SkillsByMode years={years} levels={levels} />
       </section>
     </>
   );

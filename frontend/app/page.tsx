@@ -6,24 +6,28 @@ import WorkGrid from '@/components/WorkGrid';
 import { getContent } from '@/lib/content';
 
 export default async function Home() {
-  const { profile, works, categories, stats, skills, details, social } = await getContent();
+  const { profile, works, categories, stats, skills, tools, details, social } = await getContent();
   // Design and soft skills have no logo, so the strip shows the technologies.
   const tech = skills.flatMap(s => s.items).filter(s => !['REST APIs', 'Microservices', 'Embeddings', 'RAG', 'Graphic Design', 'Video Editing', 'OAuth2'].includes(s));
   return (
     <>
-      <Hero name={profile.name} fullName={profile.fullName} company={details.fullstack.blocks[0].company!} logo="logo-kyren" cv={profile.cv} about={profile.about[0]} social={social} />
-      <SkillCarousel skills={tech} />
-      <section className="wrap">
+      <Hero name={profile.name} fullName={profile.fullName} company={details.fullstack.blocks[0].company!} logo="logo-kyren" cv={profile.cv} about={profile.about[0]} personalAbout={profile.about[1]} social={social} />
+      <i className="rule" aria-hidden="true" />
+      <div data-only="professional"><SkillCarousel skills={tech} /></div>
+      <div data-only="personal"><SkillCarousel skills={tools} /></div>
+      <section className="wrap" data-only="professional">
         <ul className="stats">
           {stats.map(s => <li key={s.label}><Icon name={s.label} /><strong>{s.value}</strong><span>{s.label}</span></li>)}
         </ul>
       </section>
-      <section className="wrap split">
+      <i className="rule" aria-hidden="true" data-only="professional" />
+      <section className="wrap split" data-only="professional">
         <h2>Experience</h2>
         <div>
           <Experience jobs={details.fullstack.blocks} />
         </div>
       </section>
+      <i className="rule" aria-hidden="true" />
       <section className="wrap" id="portfolio">
         <h2>My works</h2>
         <WorkGrid works={works} categories={categories} />

@@ -6,8 +6,6 @@ import { getContent } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'About' };
 
-const INTERESTS = [['youtube', 'Film making'], ['writings', 'Poetry'], ['Graphic Design', 'Editing and design'], ['iotprojects', 'IOT and electronics']];
-
 export default async function About() {
   const { profile, education, details } = await getContent();
   const job = details.fullstack.blocks[0];
@@ -25,23 +23,18 @@ export default async function About() {
         </figure>
         <div>
           <p className="kicker">About me</p>
-          <h1 className="statement">I blend art and technology.</h1>
-          {profile.about.map(p => <p key={p} className="muted">{p}</p>)}
-          <p className="actions">
+          <h1 className="statement" data-only="professional">I build full stack products.</h1>
+          <h1 className="statement" data-only="personal">I blend art and technology.</h1>
+          {profile.about.map((p, i) => <p key={p} className="muted" data-only={i ? 'personal' : 'professional'}>{p}</p>)}
+          <p className="actions" data-only="professional">
             <Link className="btn" href="/contact">Hire me</Link>
           </p>
           <ul className="facts">
             {facts.map(([icon, label, value]) => (
-              <li key={label}><Icon name={icon} /><span>{label}</span><strong>{value}</strong></li>
+              <li key={label} data-only={icon === 'building' || icon === 'laptop' ? 'professional' : undefined}><Icon name={icon} /><span>{label}</span><strong>{value}</strong></li>
             ))}
           </ul>
         </div>
-      </section>
-      <section className="wrap">
-        <h2>Beyond code</h2>
-        <ul className="tiles wide">
-          {INTERESTS.map(([icon, label]) => <li key={label}><Icon name={icon} />{label}</li>)}
-        </ul>
       </section>
       <section className="wrap duo">
         <div className="panel">
@@ -50,7 +43,7 @@ export default async function About() {
           <p className="muted">{education.text}</p>
           <Link className="btn outline" href="/contact">Get in touch <Icon name="open" /></Link>
         </div>
-        <div className="panel center">
+        <div className="panel center" data-only="professional">
           <CvQr file={profile.cv} />
         </div>
       </section>

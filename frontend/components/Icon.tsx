@@ -1,10 +1,17 @@
 import type { IconType } from 'react-icons';
+import { SiCoreldraw, SiDavinciresolve, SiPicsart } from 'react-icons/si';
+import { TbBrandAdobeIllustrator, TbBrandAdobePhotoshop, TbBrandAdobePremiere } from 'react-icons/tb';
+import { LuBox, LuHouse, LuScissors, LuVideo } from 'react-icons/lu';
 import { FaAws, FaBehance, FaGithub, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
 import { LuAppWindow, LuArrowUpRight, LuBot, LuBuilding2, LuCalendarDays, LuClapperboard, LuCloud, LuCode, LuCpu, LuCreditCard, LuDatabase, LuDownload, LuFlaskConical, LuGlobe, LuLaptop, LuLayers, LuMail, LuMapPin, LuMic, LuPalette, LuPenTool, LuPhone, LuRocket, LuServer, LuShieldCheck, LuSmartphone, LuSparkles, LuUsers, LuWallet, LuBoxes, LuKeyRound, LuSearch, LuNetwork, LuScanFace } from 'react-icons/lu';
 import { SiDocker, SiFastapi, SiFlutter, SiGoogleplay, SiJunit5, SiMongodb, SiOpenjdk, SiPython, SiReact, SiSpringboot, SiTailwindcss, SiTypescript, SiVuedotjs, SiJavascript, SiDart, SiC, SiHtml5, SiCss, SiSpringsecurity, SiNodedotjs, SiJsonwebtokens, SiMysql, SiPostgresql, SiQdrant, SiGithubactions, SiConcourse, SiLinux, SiPrometheus, SiGrafana, SiOpentelemetry, SiPytest, SiPostman, SiFigma, SiArduino } from 'react-icons/si';
 
 // Every icon the site uses, by the name it has in content or markup.
 const ICONS: Record<string, IconType> = {
+  // Creative tools. CapCut, KineMaster, Spline and Sweet Home 3D have no logo in the library, so they get a symbol.
+  'Adobe Photoshop': TbBrandAdobePhotoshop, 'Premiere Pro': TbBrandAdobePremiere, 'Illustrator': TbBrandAdobeIllustrator,
+  'DaVinci Resolve': SiDavinciresolve, 'Picsart': SiPicsart, 'CorelDRAW': SiCoreldraw,
+  'CapCut': LuScissors, 'KineMaster': LuVideo, 'Spline': LuBox, 'Sweet Home 3D': LuHouse,
   // Technologies
   'Java': SiOpenjdk, 'Spring Boot': SiSpringboot, 'Vue': SiVuedotjs, 'React': SiReact, 'Flutter': SiFlutter,
   'FastAPI': SiFastapi, 'Python': SiPython, 'AWS': FaAws, 'Docker': SiDocker, 'TypeScript': SiTypescript,

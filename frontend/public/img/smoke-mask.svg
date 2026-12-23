@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" preserveAspectRatio="none">
+<filter id="s" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".011 .016" numOctaves="4" seed="7"/>
+<feDisplacementMap in="SourceGraphic" scale="150" xChannelSelector="R" yChannelSelector="G"/>
+<feGaussianBlur stdDeviation="14"/>
+</filter>
+<rect x="65" y="55" width="870" height="390" rx="80" filter="url(#s)"/>
+</svg>

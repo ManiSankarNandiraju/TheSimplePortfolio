@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
+import { socialOnly } from '@/lib/audience';
 import Backdrop from '@/components/Backdrop';
 import Header from '@/components/Header';
 import { getContent } from '@/lib/content';
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL('https://manisankarnandiraju.com'),
     title: { default: `${profile.fullName} | ${profile.role}`, template: `%s | ${profile.fullName}` },
     description: `${profile.fullName}, ${profile.role}. Software, design, IOT projects, art and writing.`,
-    icons: { icon: '/img/favicon.png' },
+    icons: { icon: '/img/favicon-flower.png', apple: '/img/apple-icon.png' },
   };
 }
 
@@ -29,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap">
             <ul className="social">
               {social.map(s => (
-                <li key={s.name}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
+                <li key={s.name} data-only={socialOnly(s.name)}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
               ))}
             </ul>
             <p>&copy; {new Date().getFullYear()} {profile.fullName}</p>
