@@ -108,7 +108,7 @@ These rules are mostly at the end of `app/globals.css`.
 ## Still to check
 
 - Intermediate and school in the education timeline are still placeholders.
-- The organisation work includes internal details of employer systems. Confirm they are fine to be public.
+- The organisation work on Works is kept general: no employer security findings or infrastructure internals. The full resume PDF still has them.
 
 - The skill values and the headline numbers under each job should be confirmed.
 - The resume PDF still says "Kyren Consultancy Services".

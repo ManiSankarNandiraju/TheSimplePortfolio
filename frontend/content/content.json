@@ -376,8 +376,8 @@
             {
               "heading": "Event Media Management Platform",
               "points": [
-                "Architected and scaled an event photo-sharing SaaS platform (Spring Boot and Vue.js) from prototype to production, independently migrating backend hosting across four platforms to resolve environment-specific stability issues, and load-tested it to 800+ concurrent users with dual-instance load balancing, RDS MySQL and S3 presigned URLs.",
-                "Integrated AWS Rekognition for automated face detection and personalised photo retrieval, and moved face collection creation to async processing, which significantly reduced login and registration timeouts.",
+                "Architected and scaled an event photo-sharing SaaS platform (Spring Boot and Vue.js) from prototype to production, load-tested to 800+ concurrent users.",
+                "Integrated AWS Rekognition for automated face detection and personalised photo retrieval, with faster login and registration.",
                 "Designed and built a chat-based guest engagement bot on the WhatsApp Business API with cross-event guest identification by selfie match, QR and link entry points and owner-controlled privacy toggles, delivered end to end across 12 development phases.",
                 "Designed 40+ interactive, template-driven landing experiences, each with its own guest interaction, plus a unified cross-device sharing and camera-sync experience."
               ]
@@ -385,11 +385,10 @@
             {
               "heading": "Talent Acquisition Platform",
               "points": [
-                "Re-architected the applicant intake platform for enterprise scale: a zero-downtime encrypted RDS migration, tuned Auto Scaling Groups and connection pools, and a security audit that found and closed an exposed internal API documentation endpoint and several upload validation gaps. Engineered the stack for 10,000+ concurrent users.",
-                "Upgraded a customer-facing AI chatbot from static keyword matching to LLM-driven intent understanding across a 60-intent knowledge base, with query caching and per-IP rate limiting.",
-                "Performed a near-zero-downtime MySQL upgrade (8.0 to 8.4) with RDS Blue/Green Deployment, and right-sized compute and database instances from real utilisation data.",
+                "Re-architected the applicant intake platform for enterprise scale, engineered for 10,000+ concurrent users.",
+                "Upgraded a customer-facing AI chatbot from keyword matching to LLM-driven intent understanding across a 60-intent knowledge base.",
                 "Turned the application flow into a guided 5-step wizard supporting 195 countries, with dynamic phone number and state validation.",
-                "Built and deployed a public applicant portal with selfie verification, parallel face match and content screening, an admin review dashboard with CSV export and bulk email, reCAPTCHA, and dual-provider transactional email (AWS SES and Resend) with DNS, DKIM and SPF verification."
+                "Built and deployed a public applicant portal with selfie verification, an admin review dashboard with CSV export and bulk email, and transactional email."
               ]
             },
             {
@@ -408,12 +407,12 @@
               ]
             },
             {
-              "heading": "Infrastructure and Security",
+              "heading": "Cloud and Delivery",
               "points": [
                 "Implemented Google OAuth2 sign-in alongside the existing email login.",
-                "Owned end-to-end AWS infrastructure for multiple production services (IAM, ACM, security groups, S3, EC2, load balancing and Auto Scaling, CloudWatch and SNS alerting, automated backups), with GitHub Actions CI/CD across 6+ repositories that cut deployment time by 50%.",
-                "Hardened account security with email OTP verification at signup, idle session timeouts, a password policy, credential rotation and stale account cleanup.",
-                "Reduced AWS spend through data-driven right-sizing while keeping zero downtime on every change."
+                "Set up and ran AWS infrastructure for multiple production services, with monitoring, alerting and automated backups.",
+                "Built GitHub Actions CI/CD across 6+ repositories, cutting deployment time by 50%.",
+                "Strengthened account security, including email verification at signup and session timeouts."
               ]
             }
           ]
