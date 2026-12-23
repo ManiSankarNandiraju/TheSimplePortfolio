@@ -35,6 +35,7 @@ export default async function Contact() {
               <li key={s.name}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
             ))}
           </ul>
+          <i className="art art-dancer" aria-hidden="true" />
         </div>
         <form className="panel" action={profile.formAction} method="POST">
           <label>Name<input name="name" autoComplete="name" required /></label>

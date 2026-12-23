@@ -10,7 +10,7 @@ export default async function ServicesPage() {
   const { services, skills, education } = await getContent();
   return (
     <>
-      <div className="page-head wrap"><h1>Services</h1></div>
+      <div className="page-head with-art wrap"><h1>Services</h1><i className="art art-lotus" aria-hidden="true" /></div>
       <section className="wrap"><Services services={services} /></section>
       <section className="wrap">
         <h2>My skills</h2>

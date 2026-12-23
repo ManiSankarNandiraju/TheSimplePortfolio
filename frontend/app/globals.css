@@ -474,7 +474,6 @@ html[data-theme="light"] .logo img { filter: none; }
 html[data-theme="light"] .pillars i { filter: invert(1); }
 html[data-theme="light"] .tracker iframe { filter: grayscale(1) contrast(1.05); }
 nav a { display: grid; place-items: center; }
-.home-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* The two surnames share one place and cross over when the mode changes. Telugu letters join up, so they take no extra spacing. */
 .hero h1 small { display: grid; align-items: end; margin-bottom: -6px; }
 .hero h1 small span { grid-area: 1 / 1; transition: opacity .7s ease, transform .7s cubic-bezier(.4, 0, .2, 1), filter .7s ease, visibility .7s; }
@@ -537,9 +536,12 @@ body:has(.contact) { --rule: url(/img/rule-key.png); }
 @media (max-width: 760px) { .page > .page-head + section::before, .page > section + section::before { height: 32px; margin-bottom: 24px; } }
 /* The badge sits above the main heading of every page except home, always in the same place */
 .page h1:not(.hero h1)::before { content: ""; display: block; width: 72px; height: 72px; margin-bottom: 16px; opacity: .35; background: var(--text); -webkit-mask: url(/img/badge.png) center / contain no-repeat; mask: url(/img/badge.png) center / contain no-repeat; }
-/* Phones and tablets have a plain background: no grid and no pattern */
+/* Phones and tablets: no grid; a pattern shows faintly through the dark. Home has its own. */
 @media (max-width: 1099px) {
   .backdrop { display: none; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -2; pointer-events: none; background: url(/img/mobile-bg.webp) center / cover no-repeat; filter: grayscale(1) contrast(1.3); opacity: .42; }
+  html[data-theme="light"] body::before { filter: grayscale(1) invert(1) contrast(1.3); opacity: .28; }
+  html body:has(.page):not(:has(.hero))::before { background: var(--text); -webkit-mask: url(/img/mobile-bg2.webp) center / cover no-repeat; mask: url(/img/mobile-bg2.webp) center / cover no-repeat; filter: none; opacity: .2; }
 }
 /* Phones are told the site is best on a desktop */
 .desktop-hint { display: none; }
@@ -586,4 +588,31 @@ body:has(.contact) { --rule: url(/img/rule-key.png); }
   .site-footer { padding-block: 32px 24px; font-size: .8rem; }
   .social { flex-wrap: nowrap; gap: 6px; margin-bottom: 10px; }
   .social a { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font-size: 1.35rem; }
+}
+
+/* Line drawings that fill empty space, painted in the theme's text colour */
+.art { display: block; width: 100%; background: var(--text); opacity: .45; -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
+.art-temple { --art: url(/img/art-temple.webp); aspect-ratio: 597 / 981; max-width: 240px; }
+.art-dancer { --art: url(/img/art-dancer.webp); aspect-ratio: 1 / 2; max-width: 250px; margin: 32px auto 0; }
+.art-lotus { --art: url(/img/art-lotus.webp); aspect-ratio: 1; }
+.art-lion { --art: url(/img/art-lion.webp); aspect-ratio: 3 / 4; }
+.page-head.with-art { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.page-head .art { flex: none; width: clamp(96px, 22vw, 230px); }
+.page-head .art-lion { width: clamp(84px, 18vw, 190px); }
+/* The temple sits under the Experience heading and holds still while the jobs scroll */
+.split-side { position: sticky; top: 96px; align-self: start; }
+.split-side .art-temple { max-width: min(240px, calc((100vh - 260px) * .608)); margin-top: 16px; }
+/* On phones there is one column: the heading, the jobs, then a small temple */
+@media (max-width: 760px) { .split-side { display: contents; } .split-side .art-temple { order: 1; max-width: 170px; justify-self: center; } .art-dancer { max-width: 190px; } }
+
+/* Menu: words on wide screens, icons on phones */
+.nav-icon { display: none; }
+.nav-home .nav-icon { display: block; width: 20px; height: 20px; }
+.nav-home .nav-text { display: none; }
+@media (max-width: 760px) {
+  nav { width: min(360px, calc(100% - 24px)); justify-content: space-between; gap: 0; padding: 6px; border-radius: 16px; }
+  nav a { flex: 0 0 52px; height: 48px; padding: 0; border-radius: 10px; }
+  nav .nav-icon { display: block; width: 22px; height: 22px; }
+  nav .nav-text { display: none; }
+  nav a[aria-current] { color: rgb(var(--bg)); background: rgb(var(--fg)); border-color: transparent; box-shadow: none; }
 }

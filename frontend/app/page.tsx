@@ -22,7 +22,11 @@ export default async function Home() {
       </section>
       <i className="rule" aria-hidden="true" data-only="professional" />
       <section className="wrap split" data-only="professional">
-        <h2>Experience</h2>
+        {/* Stays in place while the jobs scroll past */}
+        <div className="split-side">
+          <h2>Experience</h2>
+          <i className="art art-temple" aria-hidden="true" />
+        </div>
         <div>
           <Experience jobs={details.fullstack.blocks} />
         </div>

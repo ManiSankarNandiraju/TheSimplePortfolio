@@ -2,14 +2,18 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { LuBriefcase, LuHouse, LuLayoutGrid, LuMail, LuUser } from 'react-icons/lu';
 import ModeToggle from './ModeToggle';
 import Settings from './Settings';
 
-const NAV = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/portfolio', 'Portfolio'], ['/contact', 'Contact']];
+// The icons are shown on phones in place of the words; Home is an icon everywhere.
+const NAV = [
+  ['/', 'Home', LuHouse], ['/about', 'About', LuUser], ['/services', 'Services', LuBriefcase], ['/portfolio', 'Works', LuLayoutGrid], ['/contact', 'Contact', LuMail],
+] as const;
 
 export default function Header({ name }: { name: string }) {
   const path = usePathname();
-  // Detail pages belong to the Portfolio tab.
+  // Detail pages belong to the Works tab.
   const current = NAV.some(([href]) => href === path) ? path : '/portfolio';
 
   return (
@@ -23,13 +27,10 @@ export default function Header({ name }: { name: string }) {
           <Settings />
         </div>
         <nav aria-label="Main">
-          {NAV.map(([href, label]) => (
-            <Link key={href} href={href} aria-label={href === '/' ? label : undefined} title={href === '/' ? label : undefined} aria-current={href === current ? 'page' : undefined}>
-              {href === '/' ? (
-                <svg className="home-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20" />
-                </svg>
-              ) : label}
+          {NAV.map(([href, label, NavIcon]) => (
+            <Link key={href} href={href} className={href === '/' ? 'nav-home' : undefined} aria-label={label} title={label} aria-current={href === current ? 'page' : undefined}>
+              <NavIcon className="nav-icon" aria-hidden="true" />
+              <span className="nav-text">{label}</span>
             </Link>
           ))}
         </nav>
