@@ -2,8 +2,8 @@ import type { IconType } from 'react-icons';
 import { SiCoreldraw, SiDavinciresolve, SiPicsart } from 'react-icons/si';
 import { TbBrandAdobeIllustrator, TbBrandAdobePhotoshop, TbBrandAdobePremiere } from 'react-icons/tb';
 import { LuBox, LuHouse, LuScissors, LuVideo } from 'react-icons/lu';
-import { FaAws, FaBehance, FaGithub, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
-import { LuAppWindow, LuArrowUpRight, LuBot, LuBuilding2, LuCalendarDays, LuClapperboard, LuCloud, LuCode, LuCpu, LuCreditCard, LuDatabase, LuDownload, LuFlaskConical, LuGlobe, LuLaptop, LuLayers, LuMail, LuMapPin, LuMic, LuPalette, LuPenTool, LuPhone, LuRocket, LuServer, LuShieldCheck, LuSmartphone, LuSparkles, LuUsers, LuWallet, LuBoxes, LuKeyRound, LuSearch, LuNetwork, LuScanFace } from 'react-icons/lu';
+import { FaAws, FaBehance, FaGithub, FaWhatsapp, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa6';
+import { LuAppWindow, LuArrowUpRight, LuBot, LuBuilding2, LuCalendarDays, LuClapperboard, LuCloud, LuCode, LuCpu, LuCreditCard, LuDatabase, LuDownload, LuFlaskConical, LuGlobe, LuLaptop, LuLayers, LuMail, LuMapPin, LuMic, LuPalette, LuPenTool, LuPhone, LuRocket, LuServer, LuShieldCheck, LuSmartphone, LuSparkles, LuUsers, LuWallet, LuBoxes, LuKeyRound, LuSearch, LuNetwork, LuScanFace, LuGraduationCap, LuBookOpen, LuSchool } from 'react-icons/lu';
 import { SiDocker, SiFastapi, SiFlutter, SiGoogleplay, SiJunit5, SiMongodb, SiOpenjdk, SiPython, SiReact, SiSpringboot, SiTailwindcss, SiTypescript, SiVuedotjs, SiJavascript, SiDart, SiC, SiHtml5, SiCss, SiSpringsecurity, SiNodedotjs, SiJsonwebtokens, SiMysql, SiPostgresql, SiQdrant, SiGithubactions, SiConcourse, SiLinux, SiPrometheus, SiGrafana, SiOpentelemetry, SiPytest, SiPostman, SiFigma, SiArduino } from 'react-icons/si';
 
 // Every icon the site uses, by the name it has in content or markup.
@@ -35,8 +35,10 @@ const ICONS: Record<string, IconType> = {
   'Years of experience': LuCalendarDays, 'Concurrent users load-tested': LuUsers, 'Automated backend tests': LuFlaskConical,
   'Vulnerabilities resolved': LuShieldCheck, 'Applications deployed': LuRocket, 'Countries with my app on Google Play': SiGoogleplay,
   // Social and contact
-  'GitHub': FaGithub, 'LinkedIn': FaLinkedinIn, 'Instagram': FaInstagram, 'YouTube': FaYoutube, 'Behance': FaBehance,
+  'GitHub': FaGithub, 'LinkedIn': FaLinkedinIn, 'Instagram': FaInstagram, 'YouTube': FaYoutube, 'Behance': FaBehance, 'WhatsApp': FaWhatsapp,
   'phone': LuPhone, 'mail': LuMail, 'pin': LuMapPin, 'open': LuArrowUpRight, 'download': LuDownload,
+  // Education
+  'degree': LuGraduationCap, 'college': LuBookOpen, 'school': LuSchool,
   // Jobs
   'rocket': LuRocket, 'laptop': LuLaptop, 'building': LuBuilding2, 'wallet': LuWallet, 'globe': LuGlobe,
 };

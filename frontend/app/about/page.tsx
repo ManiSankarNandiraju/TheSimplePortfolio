@@ -8,13 +8,13 @@ import { getContent } from '@/lib/content';
 export const metadata: Metadata = { title: 'About' };
 
 export default async function About() {
-  const { profile, education, details } = await getContent();
+  const { profile, education, details, stats } = await getContent();
   const job = details.fullstack.blocks[0];
   const facts = [
     ['pin', 'Based in', profile.location],
     ['building', 'Working at', job.company!],
     ['laptop', 'Role', job.role!],
-    ['rocket', 'Studied', 'ECE with IOT, KL University'],
+    ['rocket', 'Total experience', `${stats[0].value} years`],
   ];
   return (
     <>
@@ -49,18 +49,28 @@ export default async function About() {
       </section>
       <section className="wrap" data-only="professional">
         <div className="panel">
-          <p className="kicker">Cover letter</p>
+          <h2>Cover Letter</h2>
           <p className="muted">Enter the position and your organisation to download my cover letter written for you.</p>
           <CoverLetter />
         </div>
       </section>
-      <section className="wrap">
-        <div className="panel">
-          <p className="kicker">Education</p>
-          <h3>{education.title}</h3>
-          <p className="muted">{education.text}</p>
-          <Link className="btn outline" href="/contact">Get in touch <Icon name="open" /></Link>
+      <section className="wrap split">
+        <div className="split-side">
+          <h2>Education</h2>
+          <span className="smoky" aria-hidden="true"><i className="art art-gopuram" /></span>
         </div>
+        <ol className="journey">
+          {education.timeline.map(e => (
+            <li key={e.title}>
+              <span className="node"><Icon name={e.icon} /></span>
+              <p className="when">{e.when}</p>
+              <h3>{e.title}</h3>
+              <p className="company">{e.place}</p>
+              <p className="summary">{e.text}</p>
+              {'score' in e && <p><strong>{e.score}</strong></p>}
+            </li>
+          ))}
+        </ol>
       </section>
     </>
   );

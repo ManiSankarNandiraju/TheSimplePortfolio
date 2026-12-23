@@ -10,6 +10,21 @@ export default function Settings() {
   const [game, setGame] = useGame();
   const [open, setOpen] = useState(false);
   const [ask, setAsk] = useState(false);
+  // The switch has been flipped to on, but the question has not been answered yet.
+  const [flipped, setFlipped] = useState(false);
+
+  // The question waits, so that the switch is seen arriving at on.
+  useEffect(() => {
+    if (!flipped) return;
+    const timer = setTimeout(() => setAsk(true), 800);
+    return () => clearTimeout(timer);
+  }, [flipped]);
+
+  function answer(yes: boolean) {
+    setFlipped(false);
+    setAsk(false);
+    if (yes) setGame(true);
+  }
 
   function apply(value: string) {
     setTheme(value);
@@ -33,8 +48,8 @@ export default function Settings() {
         <div className="setting">
           Game mode
           <span className="state">
-            {game ? 'On' : 'Off'}
-            <GameSwitch on={game} onChange={on => (on ? setAsk(true) : setGame(false))} />
+            {game || flipped ? 'On' : 'Off'}
+            <GameSwitch on={game || flipped} onChange={on => { setFlipped(on); if (!on) setGame(false); }} />
           </span>
         </div>
         <div className="setting" role="group" aria-label="Display mode">
@@ -48,7 +63,7 @@ export default function Settings() {
           </span>
         </div>
       </div>
-      <GameScreens ask={ask} onYes={() => { setAsk(false); setGame(true); }} onNo={() => setAsk(false)} onExit={() => setGame(false)} />
+      <GameScreens ask={ask} onYes={() => answer(true)} onNo={() => answer(false)} onExit={() => setGame(false)} />
     </div>
   );
 }

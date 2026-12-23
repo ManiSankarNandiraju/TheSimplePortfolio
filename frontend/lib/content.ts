@@ -17,6 +17,8 @@ export type Block = {
   icon?: string;
   tags?: string[];
   metrics?: string[][];
+  logo?: string;
+  story?: { heading: string; points: string[] }[];
 };
 export type Category = { id: string; label: string; href: string | null };
 export type Content = Omit<typeof data, 'works' | 'details' | 'categories' | 'skills' | 'stats' | 'levels'> & {
@@ -42,3 +44,6 @@ export async function getContent(): Promise<Content> {
     skills: data.skills.map(([group, items]) => ({ group: group as string, items: items as string[] })),
   };
 }
+
+// The anchor of an organisation's section on the Works page
+export const workId = (company: string) => `work-${company.toLowerCase().replace(/[^a-z]+/g, '-')}`;

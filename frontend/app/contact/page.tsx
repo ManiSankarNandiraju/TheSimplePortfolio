@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
 import SpiderMap from '@/components/SpiderMap';
+import { socialOnly } from '@/lib/audience';
 import { getContent } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Contact' };
@@ -15,12 +16,15 @@ export default async function Contact() {
   ];
   return (
     <>
-      <div className="page-head wrap">
-        <p className="kicker">Contact</p>
-        <h1 className="statement">Let&apos;s build something.</h1>
+      <div className="page-head with-art wrap">
+        <div className="head-title">
+          <p className="kicker">Contact</p>
+          <h1 className="statement">Let&apos;s build something.</h1>
+          <i className="art art-lion" aria-hidden="true" />
+        </div>
       </div>
       <section className="wrap contact">
-        <div>
+        <div className="contact-left">
           <ul className="ways">
             {ways.map(([icon, label, value, href]) => (
               <li key={label}>
@@ -32,18 +36,21 @@ export default async function Contact() {
           </ul>
           <ul className="hero-social">
             {social.map(s => (
-              <li key={s.name}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
+              <li key={s.name} data-only={socialOnly(s.name)}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
             ))}
           </ul>
           <i className="art art-dancer" aria-hidden="true" />
         </div>
-        <form className="panel" action={profile.formAction} method="POST">
-          <label>Name<input name="name" autoComplete="name" required /></label>
-          <label>Email<input name="email" type="email" autoComplete="email" required /></label>
-          <label className="full">Subject<input name="subject" /></label>
-          <label className="full">Message<textarea name="message" rows={6} required /></label>
-          <button className="btn" type="submit">Send message</button>
-        </form>
+        <div>
+          <form className="panel" action={profile.formAction} method="POST">
+            <label>Name<input name="name" autoComplete="name" required /></label>
+            <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+            <label className="full">Subject<input name="subject" /></label>
+            <label className="full">Message<textarea name="message" rows={6} required /></label>
+            <button className="btn" type="submit">Send message</button>
+          </form>
+          <i className="art art-kolams" aria-hidden="true" />
+        </div>
       </section>
       <section className="wrap">
         <SpiderMap place={profile.location} href={maps} />

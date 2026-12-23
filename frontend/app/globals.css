@@ -18,8 +18,8 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .6em; font-weight: 600; }
-h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); }
-h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h1 { font-size: clamp(2.8rem, 8.4vw, 5.8rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.35rem); font-weight: 700; }
 h3 { font-size: 1.1rem; }
 p { margin: 0 0 1em; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
@@ -38,7 +38,7 @@ nav a { color: var(--muted); text-decoration: none; padding-block: 6px; }
 nav a:hover, nav a[aria-current] { color: var(--text); }
 
 
-.btn { display: inline-block; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; padding: 11px 28px; border-radius: 999px; border: 0; background: linear-gradient(180deg, rgb(var(--fg)), color-mix(in srgb, rgb(var(--fg)) 74.1%, rgb(var(--bg)))); color: rgb(var(--bg)); }
+.btn { display: inline-block; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; padding: 11px 28px; border-radius: 999px; border: 0; background: rgb(var(--fg)); color: rgb(var(--bg)); }
 
 .page-head { padding-top: 56px; }
 .page-head p { color: var(--muted); }
@@ -105,12 +105,8 @@ dd { margin: 0; }
 .split > h2 { position: sticky; top: 100px; }
 .split + .split { border-top: 1px solid var(--line); }
 
-.table-scroll { overflow-x: auto; }
-table { border-collapse: collapse; margin-top: 12px; font-size: .85rem; }
-th, td { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
 
 .icon { flex: none; width: 1.15em; height: 1.15em; vertical-align: -.18em; }
-h2 { background: linear-gradient(180deg, rgb(var(--fg)) 30%, color-mix(in srgb, rgb(var(--fg)) 47.8%, rgb(var(--bg)))); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .cv-qr { display: flex; flex-direction: column; width: fit-content; align-items: center; gap: 14px; margin-top: 32px; text-align: center; text-decoration: none; color: var(--muted); }
 .cv-qr span { width: min(340px, 80vw); background: rgb(var(--fg)); border-radius: 14px; overflow: hidden; transition: transform .25s; }
@@ -141,7 +137,6 @@ h2 { background: linear-gradient(180deg, rgb(var(--fg)) 30%, color-mix(in srgb, 
 
 details { color: var(--muted); }
 summary { cursor: pointer; }
-.table-view { margin-top: 32px; }
 
 .services .icon { width: 60px; height: 60px; margin-bottom: 16px; }
 .services li { transition: transform .25s; }
@@ -154,8 +149,8 @@ summary { cursor: pointer; }
 .belt { display: flex; width: max-content; animation: slide 60s linear infinite; }
 .carousel:hover .belt { animation-play-state: paused; }
 .belt ul { display: flex; }
-.belt li { display: grid; justify-items: center; gap: 14px; width: 150px; color: var(--muted); font-size: .85rem; white-space: nowrap; transition: color .2s, transform .2s; }
-.belt .icon { width: 72px; height: 72px; }
+.belt li { display: grid; justify-items: center; gap: 14px; width: 128px; color: var(--muted); font-size: .8rem; white-space: nowrap; transition: color .2s, transform .2s; }
+.belt .icon { width: 60px; height: 60px; }
 .belt li:hover { color: var(--text); transform: translateY(-6px); }
 @keyframes slide { to { transform: translateX(-50%); } }
 
@@ -213,7 +208,7 @@ main { flex: 1; }
 .card:hover::after { opacity: 1; }
 .frame { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; background: color-mix(in srgb, rgb(var(--fg)) 3.9%, rgb(var(--bg))); cursor: pointer; }
 .frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.frame .blur { object-fit: cover; filter: blur(28px) brightness(.4); transform: scale(1.2); }
+.frame .blur { object-fit: cover; filter: blur(28px); transform: scale(1.2); }
 .frame .art { object-fit: contain; padding: 18px; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 .card:hover .art { transform: scale(1.05); }
 .card footer { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 16px 20px 18px; margin-top: auto; }
@@ -255,7 +250,6 @@ nav { gap: 6px; }
 nav { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 16px); padding: 6px; border: 1px solid var(--line); border-radius: 18px; background: rgb(var(--bg) / .85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgb(0 0 0 / .6); }
 nav a { padding: 8px 16px; border: 1px solid transparent; border-radius: 12px; }
 /* Current page: a glass tile lit from above */
-nav a[aria-current] { background: linear-gradient(rgb(var(--fg) / .22), rgb(var(--fg) / .05)); border-color: rgb(var(--fg) / .28); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 18px rgb(255 255 255 / .14); }
 body { padding-bottom: 80px; }
 nav a[aria-current] { background: rgb(var(--fg) / .1); }
 .back a { display: inline-block; padding: 10px 20px; border: 1px solid var(--line); border-radius: 4px; transition: background .2s, color .2s; }
@@ -269,7 +263,7 @@ nav a[aria-current] { background: rgb(var(--fg) / .1); }
 @keyframes fade { from { opacity: 0; } }
 
 .kicker { font-size: .75rem; letter-spacing: .42em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-.statement { font-size: clamp(2.2rem, 5.5vw, 4.2rem); }
+.statement { font-size: clamp(2.4rem, 6vw, 4.5rem); }
 .muted { color: var(--muted); }
 .panel { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 6px; background: linear-gradient(160deg, rgb(var(--fg) / .07), rgb(var(--fg) / .015)); transition: border-color .25s; }
 .panel:hover { border-color: rgb(var(--fg) / .32); }
@@ -321,9 +315,7 @@ form .btn { justify-self: start; }
 .tracker { position: relative; height: 520px; overflow: hidden; isolation: isolate; }
 /* The map's edges dissolve into smoke; the last mask layer keeps Google's credit line readable */
 .tracker iframe { -webkit-mask: url(/img/smoke-mask.svg) center / 100% 100% no-repeat, linear-gradient(#000, #000) right bottom / 360px 16px no-repeat, radial-gradient(closest-side, #000 60%, transparent) center bottom 8px / 110px 48px no-repeat; mask: url(/img/smoke-mask.svg) center / 100% 100% no-repeat, linear-gradient(#000, #000) right bottom / 360px 16px no-repeat, radial-gradient(closest-side, #000 60%, transparent) center bottom 8px / 110px 48px no-repeat; }
-.tracker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(/img/smoke.svg) 0 0 / 600px 600px; opacity: .3; -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); animation: drift 60s linear infinite; }
-@keyframes drift { to { background-position: 600px -600px; } }
-@media (prefers-reduced-motion: reduce) { .tracker::after { animation: none; } }
+.tracker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(/img/smoke.svg) 0 0 / 600px 600px; opacity: .3; -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); }
 .tracker iframe { width: 100%; height: 100%; border: 0; pointer-events: none; filter: grayscale(1) invert(.92) contrast(1.1); }
 .pin { display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid #121212; border-radius: 50%; box-shadow: 0 4px 0 rgb(0 0 0 / .35); pointer-events: none; }
 .pin svg { width: 24px; height: 24px; fill: #121212; }
@@ -370,8 +362,8 @@ form .btn { justify-self: start; }
   .point .year { font-size: 26px; }
   .picker .arrow { display: none; }
   .journey > li { padding-left: 80px; }
-  .belt li { width: 118px; }
-  .belt .icon { width: 56px; height: 56px; }
+  .belt li { width: 102px; }
+  .belt .icon { width: 46px; height: 46px; }
   .split { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .split > h2 { position: static; }
   .wrap { width: min(1120px, 100% - 36px); }
@@ -513,7 +505,7 @@ html:not([data-mode="personal"]) [data-only="personal"], html[data-mode="persona
 /* The hero portrait sits in the ornate carved frame */
 .hero .portrait { position: relative; width: min(540px, 100%, max(320px, calc((100vh - 100px) * .747))); max-width: none; aspect-ratio: 736 / 985; justify-self: end; margin: 0; background: none; -webkit-mask: none; mask: none; }
 .hero .portrait::before, .hero .portrait::after { content: none; }
-.hero .portrait img { position: absolute; left: 19.4%; top: 14.6%; width: 61.3%; height: 70.8%; max-width: none; margin: 0; object-fit: cover; object-position: 50% 0; background: #8d9fa6; -webkit-mask: none; mask: none; }
+.hero .portrait img { position: absolute; left: 19.4%; top: 14.6%; width: 61.3%; height: 70.8%; max-width: none; margin: 0; object-fit: cover; object-position: 50% 0; background: #8d9fa6; filter: grayscale(1) brightness(1.22) contrast(1.12); -webkit-mask: none; mask: none; }
 .hero .portrait i { position: absolute; inset: 0; pointer-events: none; background: url(/img/frame-about.png) center / 100% 100%; opacity: .55; }
 @media (max-width: 760px) { .hero .portrait { width: min(100%, 440px); justify-self: center; } }
 /* Soft focus while switching between Professional and Personal */
@@ -535,21 +527,19 @@ body:has(.contact) { --rule: url(/img/rule-key.png); }
 .page > .page-head + section::before, .page > section + section::before { content: ""; order: -1; grid-column: 1 / -1; display: block; width: 100%; height: 48px; margin-bottom: 32px; background: var(--rule) center / auto 100% repeat-x; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
 @media (max-width: 760px) { .page > .page-head + section::before, .page > section + section::before { height: 32px; margin-bottom: 24px; } }
 /* The badge sits above the main heading of every page except home, always in the same place */
-.page h1:not(.hero h1)::before { content: ""; display: block; width: 72px; height: 72px; margin-bottom: 16px; opacity: .35; background: var(--text); -webkit-mask: url(/img/badge.png) center / contain no-repeat; mask: url(/img/badge.png) center / contain no-repeat; }
+.page h1:not(.hero h1)::before { content: ""; display: block; width: 92px; height: 92px; margin-bottom: 16px; opacity: .65; background: var(--text); -webkit-mask: url(/img/badge.png) center / contain no-repeat; mask: url(/img/badge.png) center / contain no-repeat; }
 /* Phones and tablets: no grid; a pattern shows faintly through the dark. Home has its own. */
 @media (max-width: 1099px) {
   .backdrop { display: none; }
-  body::before { content: ""; position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -2; pointer-events: none; background: url(/img/mobile-bg.webp) center / cover no-repeat; filter: grayscale(1) contrast(1.3); opacity: .42; }
-  html[data-theme="light"] body::before { filter: grayscale(1) invert(1) contrast(1.3); opacity: .28; }
-  html body:has(.page):not(:has(.hero))::before { background: var(--text); -webkit-mask: url(/img/mobile-bg2.webp) center / cover no-repeat; mask: url(/img/mobile-bg2.webp) center / cover no-repeat; filter: none; opacity: .2; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -2; pointer-events: none; background: url(/img/mobile-bg.webp) center / cover no-repeat; filter: grayscale(1) contrast(1.3); opacity: .16; }
+  html[data-theme="light"] body::before { filter: grayscale(1) invert(1) contrast(1.3); opacity: .12; }
+  html body:has(.page):not(:has(.hero))::before { background: var(--text); -webkit-mask: url(/img/mobile-bg2.webp) center / cover no-repeat; mask: url(/img/mobile-bg2.webp) center / cover no-repeat; filter: none; opacity: .08; }
 }
-/* Phones are told the site is best on a desktop */
-.desktop-hint { display: none; }
-@media (max-width: 760px) {
-  .desktop-hint { position: fixed; left: 12px; right: 12px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; font-size: .85rem; border: 1px solid var(--line); border-radius: 6px; background: rgb(var(--bg) / .94); box-shadow: 0 10px 30px rgb(0 0 0 / .5); }
-  .desktop-hint p { margin: 0; }
-  .desktop-hint button { flex: none; min-height: 40px; padding: 0 16px; font: inherit; font-weight: 600; color: rgb(var(--bg)); background: rgb(var(--fg)); border: 0; border-radius: 4px; cursor: pointer; }
-}
+/* Phones are told, in a modal, that the site is best on a desktop */
+.desktop-hint { width: min(320px, calc(100% - 40px)); margin: auto; padding: 28px 24px 24px; text-align: center; color: var(--text); background: rgb(var(--bg)); border: 1px solid rgb(var(--fg) / .28); border-radius: 6px; box-shadow: 0 20px 60px rgb(0 0 0 / .6); }
+.desktop-hint::backdrop { background: rgb(0 0 0 / .7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.desktop-hint p { margin: 0 0 20px; }
+.desktop-hint button { min-width: 140px; min-height: 44px; font: inherit; font-weight: 600; color: rgb(var(--bg)); background: rgb(var(--fg)); border: 0; border-radius: 4px; cursor: pointer; }
 /* Phone and tablet layout (tested at 412px, the Galaxy A55 width, and at tablet widths) */
 @media (max-width: 1099px) {
   .site-header { background: none; }
@@ -568,7 +558,7 @@ body:has(.contact) { --rule: url(/img/rule-key.png); }
   .about .frame-photo { width: min(300px, 82%); }
   .page > section.wrap { padding-block: 32px; }
   section.hero.wrap { padding-block: 0 24px; }
-  .page h1:not(.hero h1)::before { width: 56px; height: 56px; margin-bottom: 10px; }
+  .page h1:not(.hero h1)::before { width: 72px; height: 72px; margin-bottom: 10px; }
 }
 @media (max-width: 380px) {
   .logo img { width: 92px; }
@@ -591,24 +581,25 @@ body:has(.contact) { --rule: url(/img/rule-key.png); }
 }
 
 /* Line drawings that fill empty space, painted in the theme's text colour */
-.art { display: block; width: 100%; background: var(--text); opacity: .45; -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
-.art-temple { --art: url(/img/art-temple.webp); aspect-ratio: 597 / 981; max-width: 240px; }
+i.art { display: block; width: 100%; background: var(--text); opacity: .45; -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
+.art-temple { rotate: 1deg; --art: url(/img/art-temple.webp); aspect-ratio: 597 / 981; max-width: 240px; }
 .art-dancer { --art: url(/img/art-dancer.webp); aspect-ratio: 1 / 2; max-width: 250px; margin: 32px auto 0; }
 .art-lotus { --art: url(/img/art-lotus.webp); aspect-ratio: 1; }
-.art-lion { --art: url(/img/art-lion.webp); aspect-ratio: 3 / 4; }
+.art-lion { --art: url(/img/art-lion-hd.webp); aspect-ratio: 3 / 4; }
 .page-head.with-art { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .page-head .art { flex: none; width: clamp(96px, 22vw, 230px); }
 .page-head .art-lion { width: clamp(84px, 18vw, 190px); }
 /* The temple sits under the Experience heading and holds still while the jobs scroll */
 .split-side { position: sticky; top: 96px; align-self: start; }
-.split-side .art-temple { max-width: min(240px, calc((100vh - 260px) * .608)); margin-top: 16px; }
+.split-side .smoky { max-width: min(285px, calc((100vh - 240px) * .608)); margin-top: 44px; }
+.split-side .smoky .art-temple { max-width: none; margin-top: 0; }
+@media (min-width: 1001px) { .split-side .smoky { width: 285px; margin-left: -18px; } }
 /* On phones there is one column: the heading, the jobs, then a small temple */
-@media (max-width: 760px) { .split-side { display: contents; } .split-side .art-temple { order: 1; max-width: 170px; justify-self: center; } .art-dancer { max-width: 190px; } }
+@media (max-width: 760px) { .split-side { display: contents; } .split-side .smoky { order: 1; width: 200px; margin-top: 8px; justify-self: center; } .art-dancer { max-width: 190px; } }
 
-/* Menu: words on wide screens, icons on phones */
-.nav-icon { display: none; }
-.nav-home .nav-icon { display: block; width: 20px; height: 20px; }
-.nav-home .nav-text { display: none; }
+/* Menu: icon and word on wide screens, icons only on phones */
+.nav-icon { width: 18px; height: 18px; }
+@media (min-width: 761px) { nav a { display: flex; align-items: center; gap: 8px; } }
 @media (max-width: 760px) {
   nav { width: min(360px, calc(100% - 24px)); justify-content: space-between; gap: 0; padding: 6px; border-radius: 16px; }
   nav a { flex: 0 0 52px; height: 48px; padding: 0; border-radius: 10px; }
@@ -616,3 +607,260 @@ body:has(.contact) { --rule: url(/img/rule-key.png); }
   nav .nav-text { display: none; }
   nav a[aria-current] { color: rgb(var(--bg)); background: rgb(var(--fg)); border-color: transparent; box-shadow: none; }
 }
+/* Card borders: the key pattern on skill and work cards, cover letter and education match the work cards.
+   Only the drawn border changes; border-image-width leaves each card's size as it was. */
+.panel { border-image: url(/img/frame-card.png) 59 / 16px round; }
+/* Work cards are filled edge to edge by their picture, so the border is laid over the top */
+.card::before, .about ~ section .panel::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border: 1px solid transparent; border-image: url(/img/frame-card.png) 59 / 10px round; opacity: .65; }
+/* The picture and the text sit inside the work card border, not under it */
+.card { padding: 18px; }
+.card .body { padding: 20px 6px; }
+.card footer { padding: 14px 2px 0; }
+.about ~ section .panel { position: relative; border-image-source: none; }
+/* The picture viewer stays black in both display modes, so pictures are not washed out */
+.viewer { --fg: 255 255 255; --bg: 0 0 0; --text: #f2f2f2; --muted: #9b9b9b; --line: rgb(255 255 255 / .12); color-scheme: dark; background: rgb(0 0 0 / .96); }
+.viewer img { touch-action: none; user-select: none; cursor: zoom-in; }
+.viewer img[data-zoomed] { cursor: grab; }
+.viewer img[data-zoomed]:active { cursor: grabbing; }
+/* Controls stay above a zoomed picture */
+.viewer .prev, .viewer .next, .viewer p { position: relative; z-index: 1; }
+.viewer p { justify-self: stretch; text-shadow: 0 0 6px #000, 0 0 12px #000; }
+/* The foot of the temple, whose lines are not drawn level, dissolves into the background like smoke */
+.smoky { position: relative; display: block; width: 100%; }
+.smoky .art { -webkit-mask-image: var(--art), url(/img/smoke-foot.svg?v=2); mask-image: var(--art), url(/img/smoke-foot.svg?v=2); -webkit-mask-composite: source-in; mask-composite: intersect; -webkit-mask-size: contain, 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; mask-size: contain, 100% 100%; }
+/* The divider also closes every page, above the footer */
+.site-footer .wrap::before { content: ""; display: block; width: 100%; height: 48px; margin: 0 auto 32px; background: var(--rule) center / auto 100% repeat-x; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+@media (max-width: 760px) { .site-footer .wrap::before { height: 26px; margin-bottom: 20px; } }
+/* Professional / Personal switch in light mode: the same raised knob and grooves, in pale tones */
+html[data-theme="light"] .switch { background: #dcdcdc; box-shadow: inset 0 1px 2px 1px rgb(0 0 0 / .18), 0 1px 0 0 #fff, 0 0 0 1px var(--line); }
+html[data-theme="light"] .knob { background: #f6f6f6; box-shadow: inset 0 1px 0 0 #fff, 0 1px 3px rgb(0 0 0 / .3); }
+html[data-theme="light"] .knob i, html[data-theme="light"] .knob i::before, html[data-theme="light"] .knob i::after { background: #c4c4c4; box-shadow: 0 1px 0 0 #fff; }
+html[data-theme="light"] .switch input:focus-visible + .knob { outline-color: #111; }
+/* Two kolams hang from the foot of the contact form */
+.art-kolams { --art: url(/img/kolam-pair.webp); aspect-ratio: 1308 / 317; margin-top: 4px; }
+/* The dancer on the left ends level with the kolams under the form */
+@media (min-width: 1001px) {
+  .contact-left { align-self: stretch; display: flex; flex-direction: column; }
+  .contact-left .hero-social { margin-bottom: 32px; }
+  /* It takes whatever height is left beside the form, and stands on the bottom edge */
+  .contact-left .art-dancer { flex: 1 1 0; min-height: 260px; aspect-ratio: auto; margin: 0 auto; -webkit-mask-position: bottom; mask-position: bottom; }
+}
+/* Page headings with a drawing: the headline keeps to one line and the drawing sits just right of it,
+   centred on the whole heading (label, badge and headline) */
+.art-hands { --art: url(/img/art-yali.webp); aspect-ratio: 645 / 758; }
+.page-head.with-art { display: block; position: relative; }
+.head-title { --head: clamp(2rem, 4vw, 3.6rem); }
+.head-title { margin-bottom: 34px; }
+.head-title h1.statement { font-size: var(--head); margin-bottom: 0; }
+.page-head.with-art .art { position: absolute; top: 24px; right: 0; margin: 0; width: 84px; }
+.page-head.with-art .art-hands { width: 84px; }
+@media (min-width: 761px) {
+  .head-title { position: relative; width: max-content; display: flow-root; }
+  .head-title h1.statement { white-space: nowrap; }
+  .page-head.with-art .art { top: 50%; right: auto; left: calc(100% + clamp(40px, 5.5vw, 85px)); translate: 0 -50%; width: clamp(150px, 19vw, 300px); }
+  .page-head.with-art .art-lion { width: clamp(130px, 16vw, 255px); }
+  .page-head.with-art .art-hands { width: clamp(120px, 15vw, 240px); }
+}
+@media (min-width: 761px) { nav a[aria-current] { border-color: rgb(var(--fg) / .28); } }
+/* The foot of the lion dissolves like the temple's */
+.page-head .art.art-lion { clip-path: inset(2px 0 0 0); -webkit-mask-image: var(--art), url(/img/smoke-foot.svg?v=2); mask-image: var(--art), url(/img/smoke-foot.svg?v=2); -webkit-mask-composite: source-in; mask-composite: intersect; -webkit-mask-size: contain, 100% 100%; mask-size: contain, 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+/* The first section sits one grid square (56px) closer to the page heading */
+@media (min-width: 761px) { .page > .page-head.with-art + section { margin-top: -56px; } }
+/* The Works heading drawing sits a little further right */
+@media (min-width: 761px) { .page-head.with-art .art.art-hands { left: calc(100% + clamp(70px, 9vw, 140px)); } }
+/* Education titles on About stay on one line on wide screens */
+@media (min-width: 1001px) { .about ~ .split .journey h3 { font-size: clamp(1rem, 1.3vw, 1.35rem); white-space: nowrap; } }
+.art-gopuram { --art: url(/img/art-gopuram.webp); aspect-ratio: 672 / 1011; }
+.split-side .smoky .art-gopuram { max-width: none; margin-top: 0; }
+/* Less of the gopuram's foot dissolves: its smoke edge is stretched lower */
+.smoky .art.art-gopuram { -webkit-mask-size: contain, 100% 111%; mask-size: contain, 100% 111%; -webkit-mask-position: center, top; mask-position: center, top; }
+/* About's top lines up with the other pages: label at the same height, photo level with it,
+   and the headline at the same size as theirs */
+@media (min-width: 1001px) {
+  section.wrap.about { align-items: start; padding-top: 56px; }
+  .about .statement { font-size: clamp(2rem, 4vw, 3.6rem); }
+}
+/* About's lower sections follow the two columns of the top one: drawings centred under the photo,
+   the QR code and timeline under the text */
+@media (min-width: 1001px) {
+  .about ~ .duo, .about ~ .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 6vw, 72px); }
+  .about ~ .split .split-side { text-align: center; }
+  .about ~ .split .split-side .smoky { margin-inline: auto; }
+  .about ~ .split .journey h3 { font-size: clamp(.9rem, 1.12vw, 1.15rem); }
+}
+/* Every divider has one grid square (56px) above it and the same below it */
+@media (min-width: 761px) {
+  section.wrap { padding-block: 56px; }
+  .page > .page-head + section, .page > section + section { padding-top: 0; }
+  .page > .page-head + section::before, .page > section + section::before { margin-bottom: 56px; }
+  .page > .page-head.with-art + section { margin-top: 56px; }
+  section.hero.wrap { padding-block: 8px 56px; }
+  .carousel { padding-block: 56px; }
+  .site-footer { padding-top: 0; }
+  .site-footer .wrap::before { margin-bottom: 56px; }
+}
+/* Grid sections would otherwise add their row gap under the divider */
+@media (min-width: 1001px) { .page > section.wrap { row-gap: 0; } }
+/* Light mode keeps the stronger drawings; the softer values above are for the dark page */
+html[data-theme="light"] i.art, html[data-theme="light"] .filler { opacity: .75; }
+html[data-theme="light"] .page h1:not(.hero h1)::before { opacity: .8; }
+/* Light mode also keeps the deeper section dividers */
+html[data-theme="light"] .rule, html[data-theme="light"] .page > section + section::before, html[data-theme="light"] .page > .page-head + section::before, html[data-theme="light"] .site-footer .wrap::before { filter: brightness(.6); opacity: 1; }
+/* Light mode: the photo frames on Home and About show more strongly */
+html[data-theme="light"] .hero .portrait i, html[data-theme="light"] .about .frame-photo::after { opacity: .85; filter: brightness(.85); }
+/* Phones: the same space above and below each divider, and a slightly larger heading drawing */
+@media (max-width: 760px) {
+  .page > .page-head + section, .page > section.wrap + section { padding-top: 0; }
+  .page > .page-head + section::before, .page > section + section::before { margin-bottom: 32px; }
+  .page-head.with-art .art, .page-head.with-art .art-hands { width: 104px; }
+}
+/* Grid sections add their own row gap under the divider, so the margin makes up the difference to 32px */
+@media (max-width: 760px) {
+  .page > section.duo::before { margin-bottom: 8px; }
+  .page > section.split::before { margin-bottom: 24px; }
+  .page > section.contact::before { margin-bottom: 0; }
+}
+.stats .icon { width: 32px; height: 32px; }
+/* Phones */
+@media (max-width: 760px) {
+  .stats .icon { width: 26px; height: 26px; }
+  /* Room above and below the photo and the words under it */
+  section.hero.wrap { padding-block: 24px 32px; }
+  .hero { gap: 28px; }
+  .hero .pill { margin-bottom: 24px; }
+  .hero .actions { flex-wrap: nowrap; gap: 10px; }
+  .hero .actions > * { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding-inline: 8px; white-space: nowrap; font-size: .9rem; }
+  /* Dividers run edge to edge at full strength, and are taller */
+  .rule, .page > .page-head + section::before, .page > section + section::before, .site-footer .wrap::before { height: 44px; -webkit-mask-image: none; mask-image: none; }
+  /* One even shade behind everything, without the patches of light */
+  body { background-image: none; }
+  body::before { opacity: .34; }
+  html body:has(.page):not(:has(.hero))::before { opacity: .085; }
+  html[data-theme="light"] body::before { opacity: .22; }
+  .split-side .smoky:has(.art-temple) { display: none; }
+  .filters { padding-bottom: 14px; margin-bottom: 24px; }
+  .card { padding: 20px; }
+  .card .body { padding: 12px 4px 20px; }
+  .card footer { padding: 14px 4px 0; align-items: center; }
+  .frame .art { padding: 8px; }
+}
+/* Phones: space between the surname and the name under it */
+@media (max-width: 760px) { .hero h1 small { margin-bottom: 10px; } }
+/* A thin scroll bar under the work filters */
+.filters::-webkit-scrollbar { height: 3px; }
+.filters::-webkit-scrollbar-track { background: transparent; }
+.filters::-webkit-scrollbar-thumb { background: rgb(var(--fg) / .35); border-radius: 3px; }
+@supports not selector(::-webkit-scrollbar) { .filters { scrollbar-width: thin; } }
+/* Phones: the top bar is pinned in place and fades into the page like the desktop one */
+@media (max-width: 760px) {
+  .site-header { position: fixed; top: 0; left: 0; right: 0; }
+  body { padding-top: 64px; }
+  .site-header::before { background: linear-gradient(rgb(var(--bg)) 70%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* About on phones: the words and Hire me come first, then the photo; no filler drawings; its own pattern, tinted as softly as Home */
+@media (max-width: 760px) {
+  .page > section.about { row-gap: 0; }
+  .about > div { display: contents; }
+  .about > div > * { order: 0; }
+  .about .frame-photo { order: 1; margin-block: 8px 32px; }
+  .about .facts { order: 2; }
+  .about ~ .duo .filler, .about ~ .split .smoky { display: none; }
+}
+/* Services on phones: no heading drawing, and smaller icons (the service list matches the skill tiles) */
+@media (max-width: 760px) {
+  .page-head.with-art .art.art-lotus { display: none; }
+  .services .icon { width: 36px; height: 36px; margin-bottom: 12px; }
+  .picker-track button { flex-basis: 104px; gap: 8px; font-size: .75rem; }
+  .picker-track .icon { width: 34px; height: 34px; }
+}
+/* Phones: dividers reach both screen edges and hold a whole number of motifs, so none is sliced */
+@media (max-width: 760px) {
+  .rule, .page > .page-head + section::before, .page > section + section::before, .site-footer .wrap::before { width: 100vw; max-width: none; margin-inline: calc(50% - 50vw); background-repeat: round no-repeat; }
+}
+/* Skill cards on phones: clear the 16px key border with the same space on all four sides */
+@media (max-width: 760px) {
+  .skills .panel { padding: 28px; }
+  .skills h3 { margin-bottom: 16px; padding-inline: 2px; }
+  .tiles { gap: 8px; }
+}
+/* Works and Contact on phones: no filler drawings, like About and Services */
+@media (max-width: 760px) {
+  .page-head.with-art .art.art-hands, .page-head.with-art .art.art-lion, .contact .art.art-dancer, .contact .art.art-kolams { display: none; }
+}
+/* The map on phones: no smoke or fade, so it fills its box edge to edge */
+@media (max-width: 760px) {
+  .tracker iframe { -webkit-mask: none; mask: none; }
+  .tracker::after { display: none; }
+}
+/* Phones: the chosen mode shortened to a small faded name beside the switch, in the desktop position */
+@media (max-width: 760px) {
+  .mode { gap: 6px; }
+  .mode .mode-label { display: none; }
+  .mode::before { content: "Pro"; font-size: .62rem; letter-spacing: .1em; opacity: .55; }
+  html[data-mode="personal"] .mode::before { content: "Per"; }
+}
+/* Phones: the map is tinted by a layer laid over it, not by a filter on the embedded map itself,
+   which some high-density screens then draw at a fraction of its size */
+@media (max-width: 760px) {
+  .tracker iframe, html[data-theme="light"] .tracker iframe { filter: none; }
+  .tracker::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; -webkit-backdrop-filter: grayscale(1) invert(.92) contrast(1.1); backdrop-filter: grayscale(1) invert(.92) contrast(1.1); }
+  html[data-theme="light"] .tracker::before { -webkit-backdrop-filter: grayscale(1) contrast(1.05); backdrop-filter: grayscale(1) contrast(1.05); }
+  .tracker .zoom, .tracker .hud, .tracker .pin { z-index: 2; }
+}
+/* What I did at each organisation: its logo stays on the left while its work scrolls on the right */
+/* A quiet text link at the end of the list, not a button */
+.journey .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: .85rem; font-weight: 600; color: var(--text); text-decoration: none; }
+.journey .more .icon { transition: transform .25s; }
+.journey .more:hover .icon { transform: translate(3px, -3px); }
+.org { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 32px; scroll-margin-top: 88px; }
+.org header { position: sticky; top: 96px; display: grid; justify-items: start; gap: 4px; }
+/* Logos are drawn in the text colour, like the rest of the site */
+.org-logo { display: flex; align-items: center; height: 130px; margin-bottom: 18px; font-size: 5.5rem; }
+.org-logo img { width: auto; height: auto; min-width: 0; max-width: 260px; max-height: 100%; filter: brightness(0) invert(1); }
+html[data-theme="light"] .org-logo img { filter: brightness(0); }
+.org h3, .org header p { margin: 0; }
+.org header p, .org header small { color: var(--muted); }
+.org > div { display: grid; gap: 20px; }
+.org .panel { padding: 32px 34px; }
+.org h4 { margin: 0 0 16px; font-size: 1.1rem; }
+.org ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.org li { position: relative; padding-left: 20px; }
+.org li::before { content: ""; position: absolute; left: 2px; top: .65em; width: 5px; height: 5px; background: currentColor; rotate: 45deg; }
+@media (max-width: 760px) {
+  .org { grid-template-columns: minmax(0, 1fr); gap: 14px; scroll-margin-top: 64px; }
+  .org header { top: 64px; z-index: 2; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: center; padding-block: 10px; background: rgb(var(--bg) / .94); }
+  .org-logo { grid-row: span 3; justify-content: center; width: 110px; height: 68px; margin: 0; font-size: 2.8rem; }
+  .org-logo img { max-width: 110px; }
+  .org .panel { padding: 28px; }
+}
+/* "What I did" slides and fades open and closed (browsers without ::details-content just fade it in) */
+.journey details { interpolate-size: allow-keywords; }
+.journey details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .45s cubic-bezier(.4, 0, .2, 1), opacity .45s ease, content-visibility .45s allow-discrete; }
+.journey details[open]::details-content { block-size: auto; opacity: 1; }
+@supports not selector(::details-content) { .journey details[open] > :not(summary) { animation: unfold .45s ease both; } }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .journey details::details-content { transition: none; } .journey details[open] > :not(summary) { animation: none; } }
+/* While "What I did" is open, its label and points stand out */
+.journey summary { transition: color .25s; }
+.journey details[open] summary { color: var(--text); font-weight: 700; }
+.journey details[open] .points { color: var(--text); }
+/* The ornamental section border between one organisation and the next */
+.org + .org { padding-top: 0; row-gap: 0; }
+.org + .org::before { content: ""; grid-column: 1 / -1; height: 48px; margin-block: 56px; background: var(--rule) center / auto 100% repeat-x; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+html[data-theme="light"] .org + .org::before { filter: brightness(.6); opacity: 1; }
+@media (max-width: 760px) {
+  .org + .org::before { height: 44px; width: 100vw; margin: 32px calc(50% - 50vw); background-repeat: round no-repeat; -webkit-mask-image: none; mask-image: none; }
+}
+/* Organisation work on phones: a solid bar across the screen that nothing shows through, and plain cards with room for the text */
+@media (max-width: 760px) {
+  .org header { top: 64px; z-index: 3; width: 100vw; margin-inline: calc(50% - 50vw); padding: 10px 18px 12px; box-sizing: border-box; background: rgb(var(--bg)); border-bottom: 1px solid var(--line); box-shadow: 0 -24px 0 rgb(var(--bg)); }
+  .org h3 { font-size: 1.05rem; line-height: 1.3; }
+  .org header p { font-size: .85rem; line-height: 1.4; }
+  .org header small { font-size: .75rem; }
+  .org-logo { width: 72px; height: 56px; }
+  .org-logo img { max-width: 72px; }
+  .org .panel { padding: 20px 18px; border: 1px solid var(--line); border-image-source: none; background: rgb(var(--bg) / .75); }
+  .org li { padding-left: 16px; font-size: .92rem; line-height: 1.6; }
+}
+/* "More about this work" is a small solid button, so it stands out under the points */
+.journey .more { margin-top: 14px; padding: 8px 14px; color: rgb(var(--bg)); background: rgb(var(--fg)); border-radius: 4px; }

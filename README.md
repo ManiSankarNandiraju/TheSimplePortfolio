@@ -24,6 +24,8 @@ Personal portfolio of Mani Sankar Nandiraju: https://manisankarnandiraju.com
 | What shows in Professional and Personal | `frontend/lib/audience.ts` |
 | Creative tools in the Personal carousel | `tools` in `content.json` |
 | Icons, by name | `frontend/components/Icon.tsx` |
+| Work at each organisation | `story` (and `logo`) on each job in `content.json` |
+| Education timeline | `education.timeline` in `content.json` |
 | Background grid and lights | `frontend/components/Backdrop.tsx` |
 | Resume (Download CV, and the QR code in Professional) | `frontend/public/Mani-Sankar-Nandiraju-Resume.pdf` |
 | Full resume (QR code in Personal) | `frontend/public/Mani-Sankar-Nandiraju-Resume-Full.pdf` |
@@ -35,19 +37,20 @@ Skill percentages are in `levels` in `content.json`, as `[name, current percent,
 
 | Page | Address | What is on it |
 |---|---|---|
-| Home | `/` | Photo in an ornate frame, tool carousel, works. Professional mode adds current company, Download CV, stats and experience (temple drawing on the left, pinned while the jobs scroll). |
-| About | `/about` | Photo in a scroll frame, quick facts, "Hire me"; a drawing beside the resume QR code; cover letter form (Professional); education. |
-| Services | `/services` | Lotus drawing beside the heading, services, grouped skill tiles, education. |
-| Works | `/portfolio` | Lion drawing beside the heading, filterable work cards with a full-screen viewer, skills-by-year line graph. The menu says Works; the address is still `/portfolio` so old links keep working. |
-| Contact | `/contact` | Call, email and visit buttons, social links with a dancer sculpture below, framed message form, spider-tracker map of Guntur. |
+| Home | `/` | Photo in an ornate frame, tool carousel, "My Works". Professional mode adds current company, Download CV, stats and experience (temple drawing under the heading). Each job has "What I did" and a button to its section on Works. |
+| About | `/about` | Photo in a scroll frame, quick facts including total experience, "Hire me"; a drawing beside the resume QR code; cover letter form (Professional); education timeline with a gopuram drawing. |
+| Services | `/services` | Lotus drawing beside the heading, services, grouped skill tiles, "How my skills grew" (skills-by-year line graph). |
+| Works | `/portfolio` | Yali drawing beside the heading, filterable work cards with a full-screen zoomable viewer, then (Professional) the detailed work at each organisation: logo on the left, pinned while its work scrolls. The menu says Works; the address is still `/portfolio`. |
+| Contact | `/contact` | Lion drawing beside the heading; call, email and visit; social links including WhatsApp; dancer and kolam drawings; framed message form; spider-tracker map of Guntur. |
 
-The menu is a box fixed at the bottom of the screen: words on wide screens (Home is an icon), icons only on phones.
+The menu is a box fixed at the bottom of the screen: icon and word on wide screens, icons only on phones.
 Every page ends with the social links, copyright and a kolam.
 
 ## Resume and cover letter
 
 - Professional: Download CV and the QR code give the short resume. Personal: the QR code gives the full resume. The QR codes point to the live site.
 - Cover letter: the visitor types a position and organisation; `components/CoverLetter.tsx` fills the Word template in the browser (using `fflate`) and downloads a `.docx`. Nothing typed is sent anywhere.
+- The date in the letter is replaced with the day it is downloaded.
 - To update the letter, replace `frontend/public/cover-letter-template.docx` and keep the three strings listed in the table above. Type each one in a single go in Word, so it is not split in the file.
 
 ## Design
@@ -59,7 +62,21 @@ Every page ends with the social links, copyright and a kolam.
 - Artwork is stored as cut-outs or masks in the theme's text colour, so it stays subtle in both display modes. The source images are kept outside this repo, one folder up.
 - Temple pillars frame both sides at 1100px and wider. Below that there is a faint pattern behind a dark tint: one on Home, another on the other pages.
 - Dividers are flowers on every page except Contact, which has a key pattern.
-- Phones (760px and narrower) are told once per visit that the site is best on a desktop.
+- Line drawings are softer in dark mode than in light mode.
+- On wide screens every divider has one grid square (56px) above and below it.
+
+## Phones (760px and narrower)
+
+These rules are mostly at the end of `app/globals.css`.
+
+- A modal says once per visit that the site is best on a desktop.
+- The top bar is pinned. The mode switch shows a short "Pro" or "Per".
+- Dividers run edge to edge without fading and hold a whole number of motifs.
+- One faint background pattern behind each page.
+- Filler drawings are hidden on Home (temple), About, Services, Works and Contact.
+- About shows the text and "Hire me" before the photo.
+- The map has no smoke, and is tinted by a layer over it, not a filter on the embedded map (which some high-density screens drew at part size).
+- Organisation work has a solid pinned logo bar and plain cards.
 - The company is written as KyrenCS.
 
 ## Modes
@@ -86,7 +103,12 @@ Every page ends with the social links, copyright and a kolam.
 - 2026-12-23 (`64a2f4f`): new frames on Home and About, flower and key dividers, footer kolam (drawn for this site), cover letter form, full resume in Personal mode, About sections rearranged, unboxed larger QR code, desktop suggestion on phones, earlier favicon restored.
 - 2026-12-23 (after `64a2f4f`): drawings on Home, Services, Works and Contact; Portfolio renamed to Works; icon menu on phones; phone background pattern brought back under a dark tint.
 
+- 2026-12-23 (later rounds): education timeline and gopuram drawing; yali and sharper lion drawings; key-pattern card borders; zoomable picture viewer; WhatsApp link; detailed work per organisation from the full resume; Contact social links filtered by mode; cover letter date; still map smoke; phone layout reworked page by page.
+
 ## Still to check
+
+- Intermediate and school in the education timeline are still placeholders.
+- The organisation work includes internal details of employer systems. Confirm they are fine to be public.
 
 - The skill values and the headline numbers under each job should be confirmed.
 - The resume PDF still says "Kyren Consultancy Services".

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import Icon from '@/components/Icon';
+import ZoomImage from '@/components/ZoomImage';
 import type { Category, Work } from '@/lib/content';
 import { workMode } from '@/lib/audience';
 import { useMode } from '@/lib/useMode';
@@ -33,6 +34,8 @@ export default function WorkGrid({ works: all, categories }: { works: Work[]; ca
   const [zoom, setZoom] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const swipe = useRef(0);
+  // Counts closings, so a picture that is opened again starts unzoomed.
+  const [closed, setClosed] = useState(0);
 
   const visible = works.filter(w => filter === 'all' || w.cat === filter);
   const pictures = visible.filter(w => w.img);
@@ -82,11 +85,12 @@ export default function WorkGrid({ works: all, categories }: { works: Work[]; ca
       <dialog ref={dialog} className="viewer" aria-label={picture?.title}
         onClick={e => { if (!(e.target as HTMLElement).closest('button, img')) dialog.current?.close(); }}
         onKeyDown={e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }}
-        onTouchStart={e => { swipe.current = e.touches[0].clientX; }}
-        onTouchEnd={e => { const moved = e.changedTouches[0].clientX - swipe.current; if (Math.abs(moved) > 50) step(moved > 0 ? -1 : 1); }}>
+        onClose={() => setClosed(n => n + 1)}
+        onTouchStart={e => { swipe.current = e.touches.length === 1 ? e.touches[0].clientX : NaN; }}
+        onTouchEnd={e => { const moved = e.changedTouches[0].clientX - swipe.current; if (Math.abs(moved) > 50 && !e.currentTarget.querySelector('[data-zoomed]')) step(moved > 0 ? -1 : 1); }}>
         <button type="button" className="shut" aria-label="Close" onClick={() => dialog.current?.close()}>&#10005;</button>
         <button type="button" className="prev" aria-label="Previous" onClick={() => step(-1)}>&#8249;</button>
-        {picture && <img key={picture.img} src={`/img/work/${picture.img}.webp`} alt={picture.title} />}
+        {picture && <ZoomImage key={`${picture.img}-${closed}`} src={`/img/work/${picture.img}.webp`} alt={picture.title!} />}
         <button type="button" className="next" aria-label="Next" onClick={() => step(1)}>&#8250;</button>
         <p>{picture?.title}<small>{zoom + 1} / {pictures.length}</small></p>
       </dialog>

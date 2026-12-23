@@ -1,19 +1,36 @@
 import type { Metadata } from 'next';
-import SkillsByMode from '@/components/SkillsByMode';
+import Icon from '@/components/Icon';
 import WorkGrid from '@/components/WorkGrid';
-import { getContent } from '@/lib/content';
+import { getContent, workId } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Works' };
 
 export default async function Works() {
-  const { works, categories, levels, years } = await getContent();
+  const { works, categories, details } = await getContent();
   return (
     <>
-      <div className="page-head with-art wrap"><h1>My works</h1><i className="art art-lion" aria-hidden="true" /></div>
+      <div className="page-head with-art wrap"><div className="head-title"><p className="kicker">My Works</p><h1 className="statement">Things I have made.</h1><i className="art art-hands" aria-hidden="true" /></div></div>
       <section className="wrap"><WorkGrid works={works} categories={categories} /></section>
-      <section className="wrap">
-        <h2>How my skills grew</h2>
-        <SkillsByMode years={years} levels={levels} />
+      <section className="wrap" data-only="professional">
+        {details.fullstack.blocks.map(job => (
+          <article key={job.company} id={workId(job.company!)} className="org">
+            {/* Stays in place while this organisation's work scrolls past */}
+            <header>
+              <span className="org-logo">{job.logo ? <img src={`/img/${job.logo}.webp`} alt="" /> : <Icon name={job.company === 'Self-employed' ? 'JavaScript' : job.icon!} />}</span>
+              <h3>{job.company}</h3>
+              <p>{job.role}</p>
+              <small>{job.facts?.[0]?.[1]}</small>
+            </header>
+            <div>
+              {job.story?.map(part => (
+                <div key={part.heading} className="panel">
+                  <h4>{part.heading}</h4>
+                  <ul>{part.points.map(point => <li key={point}>{point}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
       </section>
     </>
   );

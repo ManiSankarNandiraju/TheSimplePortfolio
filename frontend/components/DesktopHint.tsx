@@ -1,28 +1,25 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
-// Shown on phones only (see .desktop-hint in globals.css), until it is closed.
+// A modal shown once per visit, on phones only, saying the site is best on a desktop.
 const KEY = 'desktop-hint-closed';
 
 export default function DesktopHint() {
-  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    try { setOpen(!sessionStorage.getItem(KEY)); } catch { setOpen(true); }
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    let closed = false;
+    try { closed = !!sessionStorage.getItem(KEY); } catch {}
+    if (!closed && !dialog.current?.open) dialog.current?.showModal();
   }, []);
 
-  if (!open) return null;
-
-  function close() {
-    try { sessionStorage.setItem(KEY, '1'); } catch {}
-    setOpen(false);
-  }
-
   return (
-    <aside className="desktop-hint" role="status">
+    <dialog ref={dialog} className="desktop-hint" aria-label="Best viewed on a desktop"
+      onClose={() => { try { sessionStorage.setItem(KEY, '1'); } catch {} }}>
       <p>This site is best viewed on a desktop.</p>
-      <button type="button" onClick={close}>Got it</button>
-    </aside>
+      <button type="button" onClick={() => dialog.current?.close()}>Got it</button>
+    </dialog>
   );
 }

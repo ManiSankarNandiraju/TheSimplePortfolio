@@ -6,7 +6,7 @@ import { LuBriefcase, LuHouse, LuLayoutGrid, LuMail, LuUser } from 'react-icons/
 import ModeToggle from './ModeToggle';
 import Settings from './Settings';
 
-// The icons are shown on phones in place of the words; Home is an icon everywhere.
+// Wide screens show each icon with its word; phones show the icons only.
 const NAV = [
   ['/', 'Home', LuHouse], ['/about', 'About', LuUser], ['/services', 'Services', LuBriefcase], ['/portfolio', 'Works', LuLayoutGrid], ['/contact', 'Contact', LuMail],
 ] as const;

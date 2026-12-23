@@ -15,6 +15,7 @@ export default async function Home() {
       <i className="rule" aria-hidden="true" />
       <div data-only="professional"><SkillCarousel skills={tech} /></div>
       <div data-only="personal"><SkillCarousel skills={tools} /></div>
+      <i className="rule" aria-hidden="true" />
       <section className="wrap" data-only="professional">
         <ul className="stats">
           {stats.map(s => <li key={s.label}><Icon name={s.label} /><strong>{s.value}</strong><span>{s.label}</span></li>)}
@@ -25,15 +26,15 @@ export default async function Home() {
         {/* Stays in place while the jobs scroll past */}
         <div className="split-side">
           <h2>Experience</h2>
-          <i className="art art-temple" aria-hidden="true" />
+          <span className="smoky" aria-hidden="true"><i className="art art-temple" /></span>
         </div>
         <div>
           <Experience jobs={details.fullstack.blocks} />
         </div>
       </section>
-      <i className="rule" aria-hidden="true" />
+      <i className="rule" aria-hidden="true" data-only="professional" />
       <section className="wrap" id="portfolio">
-        <h2>My works</h2>
+        <h2>My Works</h2>
         <WorkGrid works={works} categories={categories} />
       </section>
     </>

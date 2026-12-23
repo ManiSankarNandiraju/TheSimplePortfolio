@@ -52,15 +52,6 @@ export default function SkillGraph({ years, levels }: { years: number[]; levels:
           </g>
         ))}
       </svg>
-      <details className="table-view">
-        <summary>View all skills as a table</summary>
-        <div className="table-scroll">
-          <table>
-            <thead><tr><th>Skill</th>{years.map(n => <th key={n}>{n}</th>)}</tr></thead>
-            <tbody>{levels.map(l => <tr key={l.name}><th>{l.name}</th>{l.history.map((v, i) => <td key={years[i]}>{v}</td>)}</tr>)}</tbody>
-          </table>
-        </div>
-      </details>
     </div>
   );
 }

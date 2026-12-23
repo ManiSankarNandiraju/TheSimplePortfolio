@@ -1,5 +1,6 @@
+import Link from 'next/link';
 import Icon from '@/components/Icon';
-import type { Block } from '@/lib/content';
+import { workId, type Block } from '@/lib/content';
 
 export default function Experience({ jobs, full }: { jobs: Block[]; full?: boolean }) {
   return (
@@ -22,6 +23,7 @@ export default function Experience({ jobs, full }: { jobs: Block[]; full?: boole
           <details open={full}>
             <summary>What I did</summary>
             <ul className="points">{job.points?.map(p => <li key={p}>{p}</li>)}</ul>
+            {job.story && <Link className="more" href={`/portfolio#${workId(job.company!)}`}>More about this work <Icon name="open" /></Link>}
           </details>
         </li>
       ))}

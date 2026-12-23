@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Services from '@/components/Services';
+import SkillsByMode from '@/components/SkillsByMode';
 import Icon from '@/components/Icon';
 import { getContent } from '@/lib/content';
 import { skillMode, type Mode } from '@/lib/audience';
@@ -7,10 +8,10 @@ import { skillMode, type Mode } from '@/lib/audience';
 export const metadata: Metadata = { title: 'Services' };
 
 export default async function ServicesPage() {
-  const { services, skills, education } = await getContent();
+  const { services, skills, levels, years } = await getContent();
   return (
     <>
-      <div className="page-head with-art wrap"><h1>Services</h1><i className="art art-lotus" aria-hidden="true" /></div>
+      <div className="page-head with-art wrap"><div className="head-title"><p className="kicker">Services</p><h1 className="statement">What I can do for you.</h1><i className="art art-lotus" aria-hidden="true" /></div></div>
       <section className="wrap"><Services services={services} /></section>
       <section className="wrap">
         <h2>My skills</h2>
@@ -27,9 +28,8 @@ export default async function ServicesPage() {
         </ul>
       </section>
       <section className="wrap">
-        <h2>Education</h2>
-        <h3>{education.title}</h3>
-        <p>{education.text}</p>
+        <h2>How my skills grew</h2>
+        <SkillsByMode years={years} levels={levels} />
       </section>
     </>
   );
