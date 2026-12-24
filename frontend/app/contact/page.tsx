@@ -36,7 +36,7 @@ export default async function Contact() {
           </ul>
           <ul className="hero-social">
             {social.map(s => (
-              <li key={s.name} data-only={socialOnly(s.name)}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
+              <li key={s.name} data-only={socialOnly(s.name)}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} brand /></a></li>
             ))}
           </ul>
           <i className="art art-dancer" aria-hidden="true" />

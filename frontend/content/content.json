@@ -86,7 +86,37 @@
     "Illustrator",
     "CorelDRAW",
     "Spline",
-    "Sweet Home 3D"
+    "Sweet Home 3D",
+    "Arduino",
+    "Embedded C",
+    "Circuit Wizard",
+    "Multisim",
+    "LabVIEW",
+    "MATLAB",
+    "AutoCAD",
+    "Blender",
+    "Canva",
+    "Flow",
+    "Suno",
+    "Higgsfield",
+    "ElevenLabs",
+    "ChatGPT",
+    "Gemini",
+    "Claude"
+  ],
+  "aiTools": [
+    "Claude",
+    "Cursor",
+    "Gemini",
+    "ChatGPT"
+  ],
+  "proTools": [
+    "Android Studio",
+    "Vercel",
+    "Render",
+    "GoDaddy",
+    "Railway",
+    "Netlify"
   ],
   "skills": [
     [
@@ -357,7 +387,7 @@
             "Vue",
             "Flutter",
             "FastAPI",
-            "OpenAI",
+            "OpenRouter",
             "React",
             "AWS"
           ],
@@ -672,29 +702,44 @@
     "timeline": [
       {
         "icon": "degree",
+        "when": "2025 to 2027",
+        "title": "MBA, Data Science",
+        "place": "Koneru Lakshmaiah Education Foundation\n(KL Deemed to be University), Vaddeswaram",
+        "text": "In progress."
+      },
+      {
+        "icon": "degree",
         "when": "2017 to 2021",
         "title": "B.Tech, Electronics and Communication Engineering",
-        "place": "KL University",
+        "place": "Koneru Lakshmaiah Education Foundation\n(KL Deemed to be University), Vaddeswaram",
         "text": "Specialization in Internet of Things.",
         "score": "CGPA 8.03"
       },
       {
+        "icon": "internship",
+        "when": "May 2019 to Jun 2019",
+        "title": "Internship, Embedded Systems",
+        "place": "Electronics Corporation of India Limited (ECIL), Hyderabad"
+      },
+      {
         "icon": "college",
-        "when": "Year to year",
-        "title": "Intermediate",
-        "place": "College name, place",
-        "text": "Placeholder: add the group, board and score."
+        "when": "2015 to 2017",
+        "title": "Intermediate, MPC",
+        "place": "Sri Chaitanya Junior College, Guntur",
+        "text": "Board of Intermediate Education, Andhra Pradesh.",
+        "score": "938/1000"
       },
       {
         "icon": "school",
-        "when": "Year to year",
-        "title": "School (10th class)",
-        "place": "School name, place",
-        "text": "Placeholder: add the board and score."
+        "when": "2015",
+        "title": "10th class, General Studies",
+        "place": "Aditya E.M. High School, Guntur",
+        "text": "Board of Secondary Education, Andhra Pradesh.",
+        "score": "CGPA 9.0"
       }
     ],
     "title": "B.Tech, Electronics and Communication Engineering",
-    "text": "KL University, 2017 to 2021. Specialization in Internet of Things, CGPA 8.03."
+    "text": "Koneru Lakshmaiah Education Foundation (KL Deemed to be University), Vaddeswaram, 2017 to 2021. Specialization in Internet of Things, CGPA 8.03."
   },
   "stats": [
     [

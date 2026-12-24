@@ -8,7 +8,7 @@ export default function SkillCarousel({ skills }: { skills: string[] }) {
       <div className="belt" style={{ animationDuration: `${(skills.length * 5) / 3}s` }}>
         {[0, 1].map(copy => (
           <ul key={copy} aria-hidden={copy === 1}>
-            {skills.map(s => <li key={s}><Icon name={s} /><span>{s}</span></li>)}
+            {skills.map(s => <li key={s}><Icon name={s} brand /><span>{s}</span></li>)}
           </ul>
         ))}
       </div>

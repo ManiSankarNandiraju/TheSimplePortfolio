@@ -22,7 +22,8 @@ Personal portfolio of Mani Sankar Nandiraju: https://manisankarnandiraju.com
 | Components | `frontend/components/` |
 | Images | `frontend/public/img/` |
 | What shows in Professional and Personal | `frontend/lib/audience.ts` |
-| Creative tools in the Personal carousel | `tools` in `content.json` |
+| Tools in the Personal carousel | `tools` in `content.json` |
+| AI tools and extra dev tools in the Professional carousel | `aiTools`, `proTools` in `content.json` |
 | Icons, by name | `frontend/components/Icon.tsx` |
 | Work at each organisation | `story` (and `logo`) on each job in `content.json` |
 | Education timeline | `education.timeline` in `content.json` |
@@ -104,12 +105,11 @@ These rules are mostly at the end of `app/globals.css`.
 - 2026-12-23 (after `64a2f4f`): drawings on Home, Services, Works and Contact; Portfolio renamed to Works; icon menu on phones; phone background pattern brought back under a dark tint.
 
 - 2026-12-23 (later rounds): education timeline and gopuram drawing; yali and sharper lion drawings; key-pattern card borders; zoomable picture viewer; WhatsApp link; detailed work per organisation from the full resume; Contact social links filtered by mode; cover letter date; still map smoke; phone layout reworked page by page.
+- 2026-12-24: "What I did" expands by default; education timeline filled in with real data (corrected university name, MBA in progress, ECIL internship, Intermediate and school), one consistent layout for every entry; "Open secret" easter egg beside "My Works" (Professional only); social links and tool/tech carousels coloured by real brand colour; real artwork for CapCut, KineMaster, Spline and Sweet Home 3D (no icon-library logo exists for them); Java icon fixed; Claude/Cursor/Gemini/ChatGPT moved to the Professional carousel; many more tools added to the Personal and Professional carousels (see `tools`, `aiTools`, `proTools` in `content.json`); "OpenAI" tag corrected to OpenRouter; Experience timeline connector line toned down (was overpowering the text next to it); four unused images removed.
 
 ## Still to check
 
-- Intermediate and school in the education timeline are still placeholders.
 - The organisation work on Works is kept general: no employer security findings or infrastructure internals. The full resume PDF still has them.
-
 - The skill values and the headline numbers under each job should be confirmed.
 - The resume PDF still says "Kyren Consultancy Services".
 - The full resume's "Reason for gap" section says the current work is freelancing, and mentions visa rejections and funding. It is public.
@@ -118,7 +118,8 @@ These rules are mostly at the end of `app/globals.css`.
 - Send a test message through the contact form.
 - Try the phone layout on a real Galaxy A55 and a tablet; light mode has had little checking.
 - Confirm licences for the frame and drawing artwork and the Spider-Man style face on the map.
-- Unused images that can be removed: `hero-frame.png`, `rule.png`, `favicon-flower.png`, `apple-icon.png`.
+- A reported "space" next to "Mani Sankar" in the Hero heading on narrow screens could not be reproduced on the desktop viewport; could not be tested at phone/tablet widths either (the browser tool's window could not be resized in this environment). Needs checking on an actual phone or tablet.
+- Circuit Wizard, MATLAB, Canva, Flow and Higgsfield (Personal carousel) have no logo in any icon library in use (`simple-icons`, `tabler-icons`, `font-awesome`, `bootstrap-icons`), so they show a generic stand-in icon. Real artwork could be added the same way CapCut/KineMaster/Spline/Sweet Home 3D were, if supplied.
 
 ## Next
 

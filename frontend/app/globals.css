@@ -107,6 +107,8 @@ dd { margin: 0; }
 
 
 .icon { flex: none; width: 1.15em; height: 1.15em; vertical-align: -.18em; }
+/* Real logo art, used where no icon font has the mark */
+.icon-img { object-fit: contain; border-radius: 22%; }
 
 .cv-qr { display: flex; flex-direction: column; width: fit-content; align-items: center; gap: 14px; margin-top: 32px; text-align: center; text-decoration: none; color: var(--muted); }
 .cv-qr span { width: min(340px, 80vw); background: rgb(var(--fg)); border-radius: 14px; overflow: hidden; transition: transform .25s; }
@@ -117,7 +119,7 @@ dd { margin: 0; }
 .stats .icon { width: 48px; height: 48px; color: var(--muted); margin-bottom: 8px; }
 
 .journey { position: relative; }
-.journey::before { content: ""; position: absolute; left: 31px; top: 8px; bottom: 0; width: 1px; background: linear-gradient(rgb(var(--fg)), rgb(var(--fg) / .04)); }
+.journey::before { content: ""; position: absolute; left: 31px; top: 8px; bottom: 0; width: 1px; background: linear-gradient(rgb(var(--fg) / .3), rgb(var(--fg) / .04)); }
 .journey > li { position: relative; padding: 0 0 64px 92px; }
 .node { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 64px; height: 64px; font-size: 1.7rem; border-radius: 50%; background: color-mix(in srgb, rgb(var(--fg)) 4.7%, rgb(var(--bg))); border: 1px solid rgb(var(--fg) / .28); transition: background .25s, color .25s, box-shadow .25s; }
 .journey > li:hover .node { background: rgb(var(--fg)); color: rgb(var(--bg)); box-shadow: 0 0 28px rgb(255 255 255 / .35); }
@@ -153,7 +155,13 @@ summary { cursor: pointer; }
 .belt .icon { width: 60px; height: 60px; }
 .belt li:hover { color: var(--text); transform: translateY(-6px); }
 @keyframes slide { to { transform: translateX(-50%); } }
-
+/* The witty "?" beside "My Works": hover teases it, a click opens the secret */
+.open-secret { position: relative; display: inline-flex; vertical-align: middle; margin-left: 10px; }
+.open-secret button { all: unset; cursor: pointer; display: grid; place-items: center; color: var(--muted); transition: color .2s; }
+.open-secret button:hover, .open-secret button:focus-visible { color: var(--text); }
+.open-secret .icon { width: 22px; height: 22px; }
+.open-secret .tip { position: absolute; left: 50%; bottom: 100%; margin-bottom: 10px; translate: -50% 6px; padding: 6px 10px; font-size: .75rem; font-weight: 400; white-space: nowrap; color: var(--text); background: rgb(var(--bg)); border: 1px solid var(--line); border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s; }
+.open-secret button:hover ~ .tip, .open-secret button:focus-visible ~ .tip { opacity: 1; translate: -50% 0; }
 .picker { display: flex; align-items: center; gap: 8px; }
 .picker button { font: inherit; cursor: pointer; background: none; border: 0; color: var(--muted); }
 .picker .arrow { flex: none; font-size: 1.6rem; width: 44px; height: 44px; color: var(--text); }
@@ -672,6 +680,8 @@ html[data-theme="light"] .switch input:focus-visible + .knob { outline-color: #1
 @media (min-width: 1001px) { .about ~ .split .journey h3 { font-size: clamp(1rem, 1.3vw, 1.35rem); white-space: nowrap; } }
 .art-gopuram { --art: url(/img/art-gopuram.webp); aspect-ratio: 672 / 1011; }
 .split-side .smoky .art-gopuram { max-width: none; margin-top: 0; }
+/* The gopuram sits further from the Education heading than the other drawings */
+.split-side .smoky:has(.art-gopuram) { margin-top: 100px; }
 /* Less of the gopuram's foot dissolves: its smoke edge is stretched lower */
 .smoky .art.art-gopuram { -webkit-mask-size: contain, 100% 111%; mask-size: contain, 100% 111%; -webkit-mask-position: center, top; mask-position: center, top; }
 /* About's top lines up with the other pages: label at the same height, photo level with it,

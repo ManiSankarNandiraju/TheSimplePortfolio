@@ -47,7 +47,7 @@ export default function Hero({ name, fullName, logo, cv, company, about, persona
         </p>
         <ul className="hero-social">
           {social.map(s => (
-            <li key={s.name} data-only={socialOnly(s.name)}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
+            <li key={s.name} data-only={socialOnly(s.name)}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} brand /></a></li>
           ))}
         </ul>
       </div>

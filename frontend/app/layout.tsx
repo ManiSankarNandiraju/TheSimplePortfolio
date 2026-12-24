@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap">
             <ul className="social">
               {social.map(s => (
-                <li key={s.name} data-only={socialOnly(s.name)}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} /></a></li>
+                <li key={s.name} data-only={socialOnly(s.name)}><a href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name}><Icon name={s.name} brand /></a></li>
               ))}
             </ul>
             <p>&copy; {new Date().getFullYear()} {profile.fullName}</p>

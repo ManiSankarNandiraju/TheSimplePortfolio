@@ -65,8 +65,8 @@ export default async function About() {
               <span className="node"><Icon name={e.icon} /></span>
               <p className="when">{e.when}</p>
               <h3>{e.title}</h3>
-              <p className="company">{e.place}</p>
-              <p className="summary">{e.text}</p>
+              <p className="company">{e.place.split('\n').map((line, i) => <span key={i}>{i > 0 && <br />}{line}</span>)}</p>
+              {'text' in e && <p className="summary">{e.text}</p>}
               {'score' in e && <p><strong>{e.score}</strong></p>}
             </li>
           ))}
