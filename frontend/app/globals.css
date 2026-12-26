@@ -324,15 +324,11 @@ input:focus, textarea:focus { outline: none; border-color: rgb(var(--fg)); box-s
 textarea { resize: vertical; }
 form .btn { justify-self: start; }
 
-/* Contact map as a pixel spider tracker in the site's black and white; the card on the left opens Google Maps.
-   .tracker-map (the embed, its zoom buttons and the pin) is a separate box from .hud (the info card):
-   on desktop the map fills .tracker and the card floats on top of it; on phones they stack instead
-   (see the phones block below) so nothing has to overlay anything else. */
+/* Contact map as a pixel spider tracker in the site's black and white; the card on the left opens Google Maps */
 .tracker { position: relative; height: 520px; overflow: hidden; isolation: isolate; }
-.tracker-map { position: absolute; inset: 0; }
 /* The map's edges dissolve into smoke; the last mask layer keeps Google's credit line readable */
 .tracker iframe { -webkit-mask: url(/img/smoke-mask.svg) center / 100% 100% no-repeat, linear-gradient(#000, #000) right bottom / 360px 16px no-repeat, radial-gradient(closest-side, #000 60%, transparent) center bottom 8px / 110px 48px no-repeat; mask: url(/img/smoke-mask.svg) center / 100% 100% no-repeat, linear-gradient(#000, #000) right bottom / 360px 16px no-repeat, radial-gradient(closest-side, #000 60%, transparent) center bottom 8px / 110px 48px no-repeat; }
-.tracker-map::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(/img/smoke.svg) 0 0 / 600px 600px; opacity: .3; -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); }
+.tracker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(/img/smoke.svg) 0 0 / 600px 600px; opacity: .3; -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); }
 .tracker iframe { width: 100%; height: 100%; border: 0; pointer-events: none; filter: grayscale(1) invert(.92) contrast(1.1); }
 .pin { display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid #121212; border-radius: 50%; box-shadow: 0 4px 0 rgb(0 0 0 / .35); pointer-events: none; }
 .pin svg { width: 24px; height: 24px; fill: #121212; }
@@ -365,6 +361,10 @@ form .btn { justify-self: start; }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .ways strong { font-size: .88rem; }
   .frame-photo { margin-inline: 0 14px; }
+  .tracker { height: 460px; }
+  .hud { left: 12px; top: auto; bottom: 48px; transform: none; }
+  .pin.home { top: calc(50% - 60px); }
+  .zoom { left: 12px; top: 70px; }
   .tiles { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
   section.hero.wrap { padding-block: 4px 32px; }
   .portrait { order: -1; justify-self: center; max-width: 420px; }
@@ -810,21 +810,18 @@ html[data-theme="light"] .hero .portrait i, html[data-theme="light"] .about .fra
   .mode::before { content: "Pro"; font-size: .62rem; letter-spacing: .1em; opacity: .55; }
   html[data-mode="personal"] .mode::before { content: "Per"; }
 }
-/* The phone map, rebuilt rather than patched: the desktop version overlays a floating card and a
-   smoke-masked edge on top of a tall map, which depended on masking the iframe itself and on
-   backdrop-filter — neither rendered reliably on real phones. On phones the two instead stack as
-   plain blocks (map, then card): a shorter plain map box with no mask (Google's own logo and
-   credit line turned out to sit at a fixed offset from its corner, not a fixed fraction of the
-   box, so a short box leaves them well clear of the pin and our own zoom buttons — trying to
-   patch over them here just traded Google's small, standard credit line for our own cover-up
-   sitting in the middle of the map), then the info card below it, full width. */
+/* The map on phones: no smoke or fade, so it fills its box edge to edge */
 @media (max-width: 760px) {
-  .tracker { display: flex; flex-direction: column; height: auto; gap: 14px; overflow: visible; isolation: auto; }
-  .tracker-map { position: relative; inset: auto; height: 280px; border-radius: 10px; overflow: hidden; }
-  .tracker iframe, html[data-theme="light"] .tracker iframe { -webkit-mask: none; mask: none; filter: none; }
-  .zoom { left: 10px; top: 10px; }
-  .pin.home { left: 50%; top: 50%; translate: -50% -50%; }
-  .hud { position: static; width: 100%; transform: none; }
+  .tracker iframe { -webkit-mask: none; mask: none; }
+  .tracker::after { display: none; }
+}
+/* Phones: the map is tinted by a layer laid over it, not by a filter on the embedded map itself,
+   which some high-density screens then draw at a fraction of its size */
+@media (max-width: 760px) {
+  .tracker iframe, html[data-theme="light"] .tracker iframe { filter: none; }
+  .tracker::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; -webkit-backdrop-filter: grayscale(1) invert(.92) contrast(1.1); backdrop-filter: grayscale(1) invert(.92) contrast(1.1); }
+  html[data-theme="light"] .tracker::before { -webkit-backdrop-filter: grayscale(1) contrast(1.05); backdrop-filter: grayscale(1) contrast(1.05); }
+  .tracker .zoom, .tracker .hud, .tracker .pin { z-index: 2; }
 }
 /* What I did at each organisation: its logo stays on the left while its work scrolls on the right */
 /* A quiet text link at the end of the list, not a button */
