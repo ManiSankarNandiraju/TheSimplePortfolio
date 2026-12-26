@@ -284,7 +284,7 @@ nav a[aria-current] { background: rgb(var(--fg) / .1); }
 .frame-photo img { position: relative; width: 100%; border-radius: 6px; filter: saturate(.85); transition: filter .35s; }
 .frame-photo:hover img { filter: saturate(1.1); }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
-.facts li, .ways a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: rgb(var(--fg) / .025); }
+.facts li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: rgb(var(--fg) / .025); }
 .facts .icon, .ways .icon { grid-row: span 2; width: 28px; height: 28px; }
 .facts span, .ways span { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .facts strong, .ways strong { font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
@@ -308,9 +308,14 @@ nav a[aria-current] { background: rgb(var(--fg) / .1); }
 
 .contact { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: start; }
 .ways { display: grid; gap: 12px; margin-bottom: 24px; }
-.ways a { transition: background .2s, color .2s, transform .2s; }
-.ways a:hover { background: rgb(var(--fg)); color: rgb(var(--bg)); transform: translateX(6px); }
-.ways a:hover span { color: color-mix(in srgb, rgb(var(--fg)) 26.7%, rgb(var(--bg))); }
+.ways li { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 6px; background: rgb(var(--fg) / .025); transition: background .2s, color .2s, transform .2s; }
+.ways a { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 16px 18px; color: inherit; }
+.ways .copy-btn { flex: none; display: grid; place-items: center; width: 34px; font: inherit; color: inherit; background: none; border: 0; border-left: 1px solid var(--line); cursor: pointer; opacity: .6; transition: opacity .2s; }
+.ways .copy-btn svg { width: 16px; height: 16px; }
+.ways .copy-btn:hover { opacity: 1; }
+.ways li:hover { background: rgb(var(--fg)); color: rgb(var(--bg)); transform: translateX(6px); }
+.ways li:hover span { color: color-mix(in srgb, rgb(var(--fg)) 26.7%, rgb(var(--bg))); }
+.ways li:hover .copy-btn { border-left-color: rgb(var(--bg) / .35); }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 label { display: grid; gap: 6px; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .full { grid-column: 1 / -1; }
@@ -319,11 +324,15 @@ input:focus, textarea:focus { outline: none; border-color: rgb(var(--fg)); box-s
 textarea { resize: vertical; }
 form .btn { justify-self: start; }
 
-/* Contact map as a pixel spider tracker in the site's black and white; the card on the left opens Google Maps */
+/* Contact map as a pixel spider tracker in the site's black and white; the card on the left opens Google Maps.
+   .tracker-map (the embed, its zoom buttons and the pin) is a separate box from .hud (the info card):
+   on desktop the map fills .tracker and the card floats on top of it; on phones they stack instead
+   (see the phones block below) so nothing has to overlay anything else. */
 .tracker { position: relative; height: 520px; overflow: hidden; isolation: isolate; }
+.tracker-map { position: absolute; inset: 0; }
 /* The map's edges dissolve into smoke; the last mask layer keeps Google's credit line readable */
 .tracker iframe { -webkit-mask: url(/img/smoke-mask.svg) center / 100% 100% no-repeat, linear-gradient(#000, #000) right bottom / 360px 16px no-repeat, radial-gradient(closest-side, #000 60%, transparent) center bottom 8px / 110px 48px no-repeat; mask: url(/img/smoke-mask.svg) center / 100% 100% no-repeat, linear-gradient(#000, #000) right bottom / 360px 16px no-repeat, radial-gradient(closest-side, #000 60%, transparent) center bottom 8px / 110px 48px no-repeat; }
-.tracker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(/img/smoke.svg) 0 0 / 600px 600px; opacity: .3; -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); }
+.tracker-map::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(/img/smoke.svg) 0 0 / 600px 600px; opacity: .3; -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); mask: radial-gradient(closest-side, transparent 55%, #000 80%, transparent 105%); }
 .tracker iframe { width: 100%; height: 100%; border: 0; pointer-events: none; filter: grayscale(1) invert(.92) contrast(1.1); }
 .pin { display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid #121212; border-radius: 50%; box-shadow: 0 4px 0 rgb(0 0 0 / .35); pointer-events: none; }
 .pin svg { width: 24px; height: 24px; fill: #121212; }
@@ -356,10 +365,6 @@ form .btn { justify-self: start; }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .ways strong { font-size: .88rem; }
   .frame-photo { margin-inline: 0 14px; }
-  .tracker { height: 460px; }
-  .hud { left: 12px; top: auto; bottom: 48px; transform: none; }
-  .pin.home { top: calc(50% - 60px); }
-  .zoom { left: 12px; top: 70px; }
   .tiles { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
   section.hero.wrap { padding-block: 4px 32px; }
   .portrait { order: -1; justify-self: center; max-width: 420px; }
@@ -653,8 +658,8 @@ html[data-theme="light"] .switch input:focus-visible + .knob { outline-color: #1
   /* It takes whatever height is left beside the form, and stands on the bottom edge */
   .contact-left .art-dancer { flex: 1 1 0; min-height: 260px; aspect-ratio: auto; margin: 0 auto; -webkit-mask-position: bottom; mask-position: bottom; }
 }
-/* Page headings with a drawing: the headline keeps to one line and the drawing sits just right of it,
-   centred on the whole heading (label, badge and headline) */
+/* Page headings with a drawing: the headline keeps to one line and the drawing sticks to the
+   right edge of the heading container, vertically centred on it, regardless of headline length */
 .art-hands { --art: url(/img/art-yali.webp); aspect-ratio: 645 / 758; }
 .page-head.with-art { display: block; position: relative; }
 .head-title { --head: clamp(2rem, 4vw, 3.6rem); }
@@ -663,9 +668,12 @@ html[data-theme="light"] .switch input:focus-visible + .knob { outline-color: #1
 .page-head.with-art .art { position: absolute; top: 24px; right: 0; margin: 0; width: 84px; }
 .page-head.with-art .art-hands { width: 84px; }
 @media (min-width: 761px) {
-  .head-title { position: relative; width: max-content; display: flow-root; }
   .head-title h1.statement { white-space: nowrap; }
-  .page-head.with-art .art { top: 50%; right: auto; left: calc(100% + clamp(40px, 5.5vw, 85px)); translate: 0 -50%; width: clamp(150px, 19vw, 300px); }
+  /* The text and the drawing are flex items sharing one row, so the row always grows to fit
+     the taller of the two: the drawing can never be centred past the row's own top edge */
+  .page-head.with-art { display: flex; align-items: center; justify-content: space-between; gap: clamp(40px, 5.5vw, 85px); }
+  .page-head.with-art .head-title { margin-bottom: 0; }
+  .page-head.with-art .art { position: static; flex: none; width: clamp(150px, 19vw, 300px); }
   .page-head.with-art .art-lion { width: clamp(130px, 16vw, 255px); }
   .page-head.with-art .art-hands { width: clamp(120px, 15vw, 240px); }
 }
@@ -674,8 +682,6 @@ html[data-theme="light"] .switch input:focus-visible + .knob { outline-color: #1
 .page-head .art.art-lion { clip-path: inset(2px 0 0 0); -webkit-mask-image: var(--art), url(/img/smoke-foot.svg?v=2); mask-image: var(--art), url(/img/smoke-foot.svg?v=2); -webkit-mask-composite: source-in; mask-composite: intersect; -webkit-mask-size: contain, 100% 100%; mask-size: contain, 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 /* The first section sits one grid square (56px) closer to the page heading */
 @media (min-width: 761px) { .page > .page-head.with-art + section { margin-top: -56px; } }
-/* The Works heading drawing sits a little further right */
-@media (min-width: 761px) { .page-head.with-art .art.art-hands { left: calc(100% + clamp(70px, 9vw, 140px)); } }
 /* Education titles on About stay on one line on wide screens */
 @media (min-width: 1001px) { .about ~ .split .journey h3 { font-size: clamp(1rem, 1.3vw, 1.35rem); white-space: nowrap; } }
 .art-gopuram { --art: url(/img/art-gopuram.webp); aspect-ratio: 672 / 1011; }
@@ -797,11 +803,6 @@ html[data-theme="light"] .hero .portrait i, html[data-theme="light"] .about .fra
 @media (max-width: 760px) {
   .page-head.with-art .art.art-hands, .page-head.with-art .art.art-lion, .contact .art.art-dancer, .contact .art.art-kolams { display: none; }
 }
-/* The map on phones: no smoke or fade, so it fills its box edge to edge */
-@media (max-width: 760px) {
-  .tracker iframe { -webkit-mask: none; mask: none; }
-  .tracker::after { display: none; }
-}
 /* Phones: the chosen mode shortened to a small faded name beside the switch, in the desktop position */
 @media (max-width: 760px) {
   .mode { gap: 6px; }
@@ -809,13 +810,21 @@ html[data-theme="light"] .hero .portrait i, html[data-theme="light"] .about .fra
   .mode::before { content: "Pro"; font-size: .62rem; letter-spacing: .1em; opacity: .55; }
   html[data-mode="personal"] .mode::before { content: "Per"; }
 }
-/* Phones: the map is tinted by a layer laid over it, not by a filter on the embedded map itself,
-   which some high-density screens then draw at a fraction of its size */
+/* The phone map, rebuilt rather than patched: the desktop version overlays a floating card and a
+   smoke-masked edge on top of a tall map, which depended on masking the iframe itself and on
+   backdrop-filter — neither rendered reliably on real phones. On phones the two instead stack as
+   plain blocks (map, then card): a shorter plain map box with no mask (Google's own logo and
+   credit line turned out to sit at a fixed offset from its corner, not a fixed fraction of the
+   box, so a short box leaves them well clear of the pin and our own zoom buttons — trying to
+   patch over them here just traded Google's small, standard credit line for our own cover-up
+   sitting in the middle of the map), then the info card below it, full width. */
 @media (max-width: 760px) {
-  .tracker iframe, html[data-theme="light"] .tracker iframe { filter: none; }
-  .tracker::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; -webkit-backdrop-filter: grayscale(1) invert(.92) contrast(1.1); backdrop-filter: grayscale(1) invert(.92) contrast(1.1); }
-  html[data-theme="light"] .tracker::before { -webkit-backdrop-filter: grayscale(1) contrast(1.05); backdrop-filter: grayscale(1) contrast(1.05); }
-  .tracker .zoom, .tracker .hud, .tracker .pin { z-index: 2; }
+  .tracker { display: flex; flex-direction: column; height: auto; gap: 14px; overflow: visible; isolation: auto; }
+  .tracker-map { position: relative; inset: auto; height: 280px; border-radius: 10px; overflow: hidden; }
+  .tracker iframe, html[data-theme="light"] .tracker iframe { -webkit-mask: none; mask: none; filter: none; }
+  .zoom { left: 10px; top: 10px; }
+  .pin.home { left: 50%; top: 50%; translate: -50% -50%; }
+  .hud { position: static; width: 100%; transform: none; }
 }
 /* What I did at each organisation: its logo stays on the left while its work scrolls on the right */
 /* A quiet text link at the end of the list, not a button */

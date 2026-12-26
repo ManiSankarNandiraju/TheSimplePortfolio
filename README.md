@@ -42,7 +42,7 @@ Skill percentages are in `levels` in `content.json`, as `[name, current percent,
 | About | `/about` | Photo in a scroll frame, quick facts including total experience, "Hire me"; a drawing beside the resume QR code; cover letter form (Professional); education timeline with a gopuram drawing. |
 | Services | `/services` | Lotus drawing beside the heading, services, grouped skill tiles, "How my skills grew" (skills-by-year line graph). |
 | Works | `/portfolio` | Yali drawing beside the heading, filterable work cards with a full-screen zoomable viewer, then (Professional) the detailed work at each organisation: logo on the left, pinned while its work scrolls. The menu says Works; the address is still `/portfolio`. |
-| Contact | `/contact` | Lion drawing beside the heading; call, email and visit; social links including WhatsApp; dancer and kolam drawings; framed message form; spider-tracker map of Guntur. |
+| Contact | `/contact` | Lion drawing beside the heading; call, email (each with a copy button) and visit; social links including WhatsApp; dancer and kolam drawings; framed message form; spider-tracker map of Guntur. |
 
 The menu is a box fixed at the bottom of the screen: icon and word on wide screens, icons only on phones.
 Every page ends with the social links, copyright and a kolam.
@@ -76,7 +76,7 @@ These rules are mostly at the end of `app/globals.css`.
 - One faint background pattern behind each page.
 - Filler drawings are hidden on Home (temple), About, Services, Works and Contact.
 - About shows the text and "Hire me" before the photo.
-- The map has no smoke, and is tinted by a layer over it, not a filter on the embedded map (which some high-density screens drew at part size).
+- The tracker map stacks instead of overlaying: a plain, untinted, shorter map box (zoom buttons top-left, pin centred) with the info card as a full-width block below it, rather than a card floating over a tall map.
 - Organisation work has a solid pinned logo bar and plain cards.
 - The company is written as KyrenCS.
 
@@ -106,6 +106,7 @@ These rules are mostly at the end of `app/globals.css`.
 
 - 2026-12-23 (later rounds): education timeline and gopuram drawing; yali and sharper lion drawings; key-pattern card borders; zoomable picture viewer; WhatsApp link; detailed work per organisation from the full resume; Contact social links filtered by mode; cover letter date; still map smoke; phone layout reworked page by page.
 - 2026-12-24: "What I did" expands by default; education timeline filled in with real data (corrected university name, MBA in progress, ECIL internship, Intermediate and school), one consistent layout for every entry; "Open secret" easter egg beside "My Works" (Professional only); social links and tool/tech carousels coloured by real brand colour; real artwork for CapCut, KineMaster, Spline and Sweet Home 3D (no icon-library logo exists for them); Java icon fixed; Claude/Cursor/Gemini/ChatGPT moved to the Professional carousel; many more tools added to the Personal and Professional carousels (see `tools`, `aiTools`, `proTools` in `content.json`); "OpenAI" tag corrected to OpenRouter; Experience timeline connector line toned down (was overpowering the text next to it); four unused images removed.
+- 2026-12-26 (uncommitted): copy buttons beside the phone number and email on Contact (`components/CopyButton.tsx`); the Contact/Works/Services heading drawing now sticks to the right edge of the heading row (flex layout, grows to fit whichever is taller) instead of trailing the headline text and sometimes poking into the top bar; the Contact tracker map's phone layout was rebuilt rather than patched — see the Phones section above and `components/SpiderMap.tsx` (it now also reloads the map if its box is resized after the initial load).
 
 ## Still to check
 

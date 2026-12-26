@@ -9,7 +9,7 @@ export default async function Works() {
   const { works, categories, details } = await getContent();
   return (
     <>
-      <div className="page-head with-art wrap"><div className="head-title"><p className="kicker">My Works</p><h1 className="statement">Things I have made.</h1><i className="art art-hands" aria-hidden="true" /></div></div>
+      <div className="page-head with-art wrap"><div className="head-title"><p className="kicker">My Works</p><h1 className="statement">Things I have made.</h1></div><i className="art art-hands" aria-hidden="true" /></div>
       <section className="wrap"><WorkGrid works={works} categories={categories} /></section>
       <section className="wrap" data-only="professional">
         {details.fullstack.blocks.map(job => (

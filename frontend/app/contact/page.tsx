@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
+import CopyButton from '@/components/CopyButton';
 import SpiderMap from '@/components/SpiderMap';
 import { socialOnly } from '@/lib/audience';
 import { getContent } from '@/lib/content';
@@ -10,9 +11,9 @@ export default async function Contact() {
   const { profile, social } = await getContent();
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.location)}`;
   const ways = [
-    ['phone', 'Call', profile.phone, `tel:${profile.phone.replace(/\s/g, '')}`],
-    ['mail', 'Email', profile.email, `mailto:${profile.email}`],
-    ['pin', 'Visit', profile.location, maps],
+    { icon: 'phone', label: 'Call', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}`, copy: true },
+    { icon: 'mail', label: 'Email', value: profile.email, href: `mailto:${profile.email}`, copy: true },
+    { icon: 'pin', label: 'Visit', value: profile.location, href: maps, copy: false },
   ];
   return (
     <>
@@ -20,17 +21,18 @@ export default async function Contact() {
         <div className="head-title">
           <p className="kicker">Contact</p>
           <h1 className="statement">Let&apos;s build something.</h1>
-          <i className="art art-lion" aria-hidden="true" />
         </div>
+        <i className="art art-lion" aria-hidden="true" />
       </div>
       <section className="wrap contact">
         <div className="contact-left">
           <ul className="ways">
-            {ways.map(([icon, label, value, href]) => (
+            {ways.map(({ icon, label, value, href, copy }) => (
               <li key={label}>
                 <a href={href} {...(icon === 'pin' ? { target: '_blank', rel: 'noopener' } : {})}>
                   <Icon name={icon} /><span>{label}</span><strong>{value}</strong>
                 </a>
+                {copy && <CopyButton value={value} />}
               </li>
             ))}
           </ul>
